@@ -20,6 +20,8 @@ venv/
 *.bak*
 *.log
 *.jsonl
+*.mp4
+presentation/user_screenshots/
 
 # OS & editor junk
 .DS_Store
