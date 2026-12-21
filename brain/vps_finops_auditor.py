@@ -3,7 +3,7 @@
 
 Models and enforces cloud cost optimization across a 3-node heterogeneous topology:
   - Node A (Budget High-RAM VPS, e.g., Contabo 6 vCPU / 12 GiB): Heavy builds,
-    backtests, and 24/7 Multi-AI daemons.
+    offline CI/verification, and 24/7 Multi-AI daemons.
   - Node B (Low-Cost ARM64 Prod Node, e.g., AWS t4g.medium 2 vCPU / 3.8 GiB):
     Strictly isolated lightweight Rust runtime (zero offline workloads).
   - Node C (Low-Cost Edge Radar Node, e.g., AWS Lightsail 909 MiB / 0 Swap,

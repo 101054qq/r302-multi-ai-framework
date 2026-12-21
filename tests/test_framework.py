@@ -64,61 +64,57 @@ def test_two_tier_governance_enforcement() -> None:
     # 1) Tier-1 Core Production ALWAYS escalates to Human-in-the-Loop even with dual-AI agreement
     tier1 = ge.ChangeProposal(
         proposal_id="P-001",
-        title="Core runtime telemetry hygiene patch",
+        title="Core runtime logging hygiene patch",
         target_tier=ge.TargetTier.TIER1_CORE_PROD,
-        touches_hard_risk_ceiling=False,
+        touches_hard_safety_ceiling=False,
         tests_passed=True,
         linter_zero_warnings=True,
-        oos_ci_lower_positive=True,
-        leave_one_out_pass_ratio=1.0,
+        sandbox_check_passed=True,
         primary_ai_vote="AGREE",
         partner_ai_vote="AGREE",
         has_atomic_backup_and_rollback=True,
     )
     assert ge.evaluate_proposal(tier1).verdict == ge.GovernanceVerdict.ESCALATE_HUMAN_MORNING_QUEUE
 
-    # 2) Tier-2 bounded module with full evidence + dual-AI JOINT AGREE is approved
+    # 2) Tier-2 bounded module with full engineering evidence + dual-AI JOINT AGREE is approved
     tier2_ok = ge.ChangeProposal(
         proposal_id="P-002",
-        title="Bounded headroom safety guard refinement",
+        title="Bounded telemetry cleanup timer refinement",
         target_tier=ge.TargetTier.TIER2_BOUNDED_AUX,
-        touches_hard_risk_ceiling=False,
+        touches_hard_safety_ceiling=False,
         tests_passed=True,
         linter_zero_warnings=True,
-        oos_ci_lower_positive=True,
-        leave_one_out_pass_ratio=1.0,
+        sandbox_check_passed=True,
         primary_ai_vote="AGREE",
         partner_ai_vote="AGREE",
         has_atomic_backup_and_rollback=True,
     )
     assert ge.evaluate_proposal(tier2_ok).verdict == ge.GovernanceVerdict.AUTONOMOUS_DEPLOY_APPROVED
 
-    # 3) Overfit candidate (negative OOS CI / LOO=0%) is strictly rejected
-    overfit = ge.ChangeProposal(
+    # 3) Unverified proposal failing sandbox/linter checks is strictly rejected
+    failed_gate = ge.ChangeProposal(
         proposal_id="P-003",
-        title="Zero-latency wakeup tweak (negative OOS)",
+        title="Unverified daemon config diff (sandbox FAIL)",
         target_tier=ge.TargetTier.TIER2_BOUNDED_AUX,
-        touches_hard_risk_ceiling=False,
+        touches_hard_safety_ceiling=False,
         tests_passed=True,
-        linter_zero_warnings=True,
-        oos_ci_lower_positive=False,
-        leave_one_out_pass_ratio=0.0,
+        linter_zero_warnings=False,
+        sandbox_check_passed=False,
         primary_ai_vote="REJECT",
         partner_ai_vote="REJECT",
         has_atomic_backup_and_rollback=True,
     )
-    assert ge.evaluate_proposal(overfit).verdict == ge.GovernanceVerdict.REJECT_FAILED_EVIDENCE
+    assert ge.evaluate_proposal(failed_gate).verdict == ge.GovernanceVerdict.REJECT_FAILED_EVIDENCE
 
-    # 4) Hard risk-ceiling change ALWAYS escalates to human
+    # 4) Hard safety-ceiling change ALWAYS escalates to human
     ceiling_bump = ge.ChangeProposal(
         proposal_id="P-004",
-        title="Raise daily hard risk ceiling",
+        title="Modify hard safety ceiling",
         target_tier=ge.TargetTier.TIER2_BOUNDED_AUX,
-        touches_hard_risk_ceiling=True,
+        touches_hard_safety_ceiling=True,
         tests_passed=True,
         linter_zero_warnings=True,
-        oos_ci_lower_positive=True,
-        leave_one_out_pass_ratio=1.0,
+        sandbox_check_passed=True,
         primary_ai_vote="AGREE",
         partner_ai_vote="AGREE",
         has_atomic_backup_and_rollback=True,

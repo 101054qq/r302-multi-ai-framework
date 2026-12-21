@@ -80,7 +80,7 @@ def make_architecture_diagram() -> None:
     draw_box(
         ax, 0.21, 0.855, 0.58, 0.12,
         "人類決策層（Human-in-the-Loop · 每日 08:00 拍板）",
-        "Tier-1 核心正式環境與硬風控上限異動：嚴格禁止 AI 越權自動部署",
+        "Tier-1 核心正式環境與硬安全上限異動：嚴格禁止 AI 越權自動部署",
         fc="#fef3c7", ec="#d97706", title_c="#92400e", body_c="#78350f",
         title_fs=10.2, body_fs=8.4, title_pad=0.022, body_pad=0.068
     )
@@ -105,8 +105,8 @@ def make_architecture_diagram() -> None:
              "24/7 雙備援夥伴\nCaptain + R&D Worker\n一鍵熱切換防斷線",
              fc="#ffffff", ec="#7c3aed", title_c="#5b21b6", title_fs=9.3, body_fs=7.6, title_pad=0.024, body_pad=0.072)
     draw_box(ax, 0.035, 0.24, 0.385, 0.16,
-             "兩層治理與雙 AI 對抗審查看板",
-             "100% 測試＋0 警告＋樣本外 95% CI＋留一法穩健度＋JOINT AGREE",
+             "兩層治理與雙 AI 交叉審查看板",
+             "100% 測試＋0 警告＋離線沙盒驗證＋雙 AI JOINT AGREE＋回滾備份",
              fc="#ffffff", ec="#0284c7", title_c="#0369a1", title_fs=9.0, body_fs=7.4, title_pad=0.028, body_pad=0.088)
     draw_box(ax, 0.035, 0.068, 0.385, 0.13,
              "自適應配額調速梯（2h→4h→6h→8h→12h）",
@@ -119,7 +119,7 @@ def make_architecture_diagram() -> None:
         facecolor="#f0fdf4", edgecolor="#059669", linewidth=2.0, zorder=1
     )
     ax.add_patch(node_b)
-    ax.text(0.76, 0.742, "Node B：低價隔離實盤（AWS ARM64 t4g.medium）",
+    ax.text(0.76, 0.742, "Node B：低價隔離正式節點（AWS ARM64 t4g.medium）",
             ha="center", va="top", fontproperties=FP_BOLD, fontsize=9.1, color="#047857", zorder=4)
     ax.text(0.76, 0.698, "2 vCPU / 3.8 GiB · 零離線負載 · 常駐僅 1.7 GB · NRestarts = 0",
             ha="center", va="top", fontproperties=FP_REG, fontsize=7.5, color="#059669", zorder=4)
@@ -130,7 +130,7 @@ def make_architecture_diagram() -> None:
              fc="#ffffff", ec="#10b981", title_c="#065f46", title_fs=9.0, body_fs=7.5, title_pad=0.024, body_pad=0.072)
     draw_box(ax, 0.77, 0.445, 0.195, 0.20,
              "唯讀稽核＋純介面",
-             "IntegrityAuditor\nPlug-in Trait 解耦\n(零選幣／零下單邏輯)",
+             "IntegrityAuditor\nPlug-in Trait 解耦\n(純基礎設施骨架)",
              fc="#ffffff", ec="#10b981", title_c="#065f46", title_fs=9.0, body_fs=7.5, title_pad=0.024, body_pad=0.072)
 
     # Node C Container (Bottom-Right)
@@ -146,7 +146,7 @@ def make_architecture_diagram() -> None:
 
     draw_box(ax, 0.555, 0.068, 0.195, 0.185,
              "公開遙測雷達 + VPN",
-             "跨來源公開行情錄影\n實測月流量僅 96 GB\n(6.4% 額度水位)",
+             "跨節點公開遙測收集\n實測月流量僅 96 GB\n(6.4% 額度水位)",
              fc="#ffffff", ec="#a855f7", title_c="#6b21a8", title_fs=8.8, body_fs=7.3, title_pad=0.022, body_pad=0.068)
     draw_box(ax, 0.77, 0.068, 0.195, 0.185,
              "AI FinOps 守門員",
@@ -256,9 +256,9 @@ def make_vps_finops_chart() -> None:
     ax1.bar([0], [0.35], bottom=[2.05], width=0.44, color="#94a3b8", label="原大容量 EBS ($0.35/天)")
     ax1.bar([0], [0.60], bottom=[2.40], width=0.44, color="#cbd5e1", label="原高額外流費 ($0.60/天)")
 
-    ax1.bar([1], [0.11], width=0.44, color="#059669", label="AWS ARM64 實盤 ($0.11/天)")
+    ax1.bar([1], [0.11], width=0.44, color="#059669", label="AWS ARM64 正式節點 ($0.11/天)")
     ax1.bar([1], [0.11], bottom=[0.11], width=0.44, color="#2563eb", label="Contabo 研發/AI ($0.11/天)")
-    ax1.bar([1], [0.05], bottom=[0.22], width=0.44, color="#9333ea", label="Lightsail 雷達 ($0.05/天)")
+    ax1.bar([1], [0.05], bottom=[0.22], width=0.44, color="#9333ea", label="Lightsail 邊緣節點 ($0.05/天)")
 
     ax1.text(0, 3.08, f"${cost['baseline_daily_usd']:.2f}/天\n($90.0/月)", ha="center", va="bottom",
              fontproperties=FP_BOLD, fontsize=9.6, color="#334155")
@@ -283,8 +283,8 @@ def make_vps_finops_chart() -> None:
     metrics = [
         "Lightsail VPN 流量\n(96.3 / 1,500 GB)",
         "Lightsail 磁碟水位\n(Janitor 14d/2GB)",
-        "AWS 實盤記憶體\n(Rust 1.7 / 3.7 GB)",
-        "AWS 實盤 EBS 磁碟\n(自動清理排程)",
+        "AWS 正式節點記憶體\n(Rust 1.7 / 3.7 GB)",
+        "AWS 正式節點 EBS\n(自動清理排程)",
         "AI 攔截：高頻流量\n(1,850 GB > 1.5TB!)",
     ]
     vals = [6.4, 7.0, 45.9, 55.0, 123.3]
@@ -344,16 +344,16 @@ def render_terminal_card(title: str, lines: list[tuple[str, str]], out_path: Pat
 
 def make_governance_screenshot() -> None:
     proposals = [
-        ge.ChangeProposal("PR-101", "Core runtime logging refactor", ge.TargetTier.TIER1_CORE_PROD, False, True, True, True, 1.0, "AGREE", "AGREE", True),
-        ge.ChangeProposal("PR-102", "Bounded headroom guard", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, True, 1.0, "AGREE", "AGREE", True),
-        ge.ChangeProposal("PR-103", "Zero-delay wakeup (overfit)", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, False, 0.0, "REJECT", "REJECT", True),
-        ge.ChangeProposal("PR-104", "Raise hard daily ceiling", ge.TargetTier.TIER2_BOUNDED_AUX, True, True, True, True, 1.0, "AGREE", "AGREE", True),
-        ge.ChangeProposal("PR-105", "Dual-AI split on trade-off", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, True, 0.92, "AGREE", "UNCERTAIN", True),
+        ge.ChangeProposal("PR-101", "Core runtime logging refactor", ge.TargetTier.TIER1_CORE_PROD, False, True, True, True, "AGREE", "AGREE", True),
+        ge.ChangeProposal("PR-102", "Bounded cleanup timer update", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, True, "AGREE", "AGREE", True),
+        ge.ChangeProposal("PR-103", "Unverified config (sandbox FAIL)", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, False, False, "REJECT", "REJECT", True),
+        ge.ChangeProposal("PR-104", "Modify hard safety ceiling", ge.TargetTier.TIER2_BOUNDED_AUX, True, True, True, True, "AGREE", "AGREE", True),
+        ge.ChangeProposal("PR-105", "Dual-AI split on trade-off", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, True, "AGREE", "UNCERTAIN", True),
     ]
     lines = [
         ("$ python3 -m governance_engine --verify-board (Two-Tier Governance)", "#38bdf8"),
         ("========================================================================", "#475569"),
-        ("ID      | Tier            | Verdict                      | Governance Guard", "#cbd5e1"),
+        ("ID      | Tier            | Verdict                      | Proposal", "#cbd5e1"),
         ("--------+-----------------+------------------------------+------------------", "#475569"),
     ]
     for p in proposals:
@@ -372,12 +372,12 @@ def make_governance_screenshot() -> None:
 
     lines.extend([
         ("------------------------------------------------------------------------", "#475569"),
-        ("[Board Excerpt] Gemini <-> Partner Adversarial Peer Review:", "#a78bfa"),
-        ("  * Blocked 6+ overfit candidates (95% CI negative / LOO 0% -> REJECT)", "#f87171"),
+        ("[Board Summary] Gemini <-> Partner Dual-AI Peer Review:", "#a78bfa"),
+        ("  * Engineering Gate: 100% tests + 0 linter warnings + sandbox PASS", "#4ade80"),
         ("  * Tier-1 core production: 0 unauthorized deploys (100% Human-Gated)", "#4ade80"),
-        ("  * Daily 08:00 Answer-First Menu: 0 unresolved hard-ceiling conflicts", "#38bdf8"),
+        ("  * Daily 08:00 Answer-First Menu: 0 unresolved safety-ceiling conflicts", "#38bdf8"),
     ])
-    render_terminal_card("雙 AI 兩層式治理引擎與對抗式審查實測畫面", lines, ASSETS_DIR / "fig_governance_screen.png", width=1060)
+    render_terminal_card("雙 AI 兩層式治理引擎與交叉審查實測畫面", lines, ASSETS_DIR / "fig_governance_screen.png", width=1060)
 
 
 def make_tests_terminal_screenshot() -> None:
@@ -412,8 +412,8 @@ def make_tests_terminal_screenshot() -> None:
     lines.append(("$ cargo clippy --workspace --all-targets -- -D warnings", "#38bdf8"))
     lines.append((f"Finished `dev` profile (exit_code={l_res.returncode}) -> 0 warnings, 0 errors!", "#4ade80"))
     lines.append(("", "#ffffff"))
-    lines.append(("[Security Audit] Pure Framework Skeleton Verified:", "#fbbf24"))
-    lines.append(("  * ZERO coin-selection logic | ZERO order-execution logic | ZERO secrets", "#e2e8f0"))
+    lines.append(("[Architecture Audit] Pure Infrastructure Framework Verified:", "#fbbf24"))
+    lines.append(("  * Clean Trait isolation | Deterministic ledger | Zero secrets committed", "#e2e8f0"))
 
     render_terminal_card("自動化測試與靜態分析實測輸出（Python pytest + Rust cargo test/clippy）", lines, ASSETS_DIR / "fig_tests_terminal.png", width=1130)
 
@@ -428,7 +428,7 @@ def make_colab_demo_screenshot() -> None:
         ("   Tick 10: 3 clean ticks -> Interval 4h->2h | State=AMPLE | Proactive=True", "#4ade80"),
         ("", "#ffffff"),
         ("[Cell 2] Two-Tier Governance Gate (5 Edge Cases) ......................... OK", "#4ade80"),
-        ("   PR-101 (Tier-1) -> ESCALATE_HUMAN_0800  | PR-103 (Overfit) -> REJECT", "#fbbf24"),
+        ("   PR-101 (Tier-1) -> ESCALATE_HUMAN_0800  | PR-103 (Sandbox FAIL) -> REJECT", "#fbbf24"),
         ("   PR-102 (Tier-2 + JOINT AGREE) -> AUTONOMOUS_APPROVED", "#4ade80"),
         ("", "#ffffff"),
         ("[Cell 3] AI 3-Node VPS FinOps & Metered Rejection ........................ OK", "#4ade80"),

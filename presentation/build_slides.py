@@ -177,7 +177,7 @@ def draw_slide_chrome(c: canvas.Canvas, slide_no: int, total: int, section_tag: 
     c.line(36, 30, PAGE_W - 36, 30)
     c.setFont(F_REG, 8.8)
     c.setFillColor(C_MUTED)
-    c.drawString(36, 15, "R302 多 AI 協作自治治理與雲端省費框架（純框架開源版 · 零選幣／零下單邏輯）")
+    c.drawString(36, 15, "R302 多 AI 協作自治治理與雲端省費框架（純基礎設施開源版）")
     c.drawRightString(PAGE_W - 36, 15, f"{slide_no} / {total}")
 
 
@@ -277,7 +277,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     draw_wrapped(
         c, 48, PAGE_H - 220,
-        "策略無關（Strategy-Agnostic）之雙模型對抗審查、跨供應商配額備援、\n"
+        "多模型交叉審查、跨供應商配額自適應備援、\n"
         "AI 驅動三節點雲端 FinOps（日費 $3.00 → $0.27，省 91%）與高可靠 Rust 執行骨架",
         F_REG, 14, 720, C_LIGHT_TEXT, leading=22,
     )
@@ -287,7 +287,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.roundRect(48, PAGE_H - 292, 520, 28, 6, stroke=0, fill=1)
     c.setFont(F_BOLD, 10.5)
     c.setFillColor(HexColor("#a7f3d0"))
-    c.drawString(62, PAGE_H - 282, "安全邊界聲明：僅開源治理與執行純框架 · 零選幣邏輯 · 零下單邏輯 · 零金鑰")
+    c.drawString(62, PAGE_H - 282, "純基礎設施框架開源版 · 模組化 Trait 解耦 · 零金鑰可重現驗證")
 
     # 3 Mandatory Resource Link Cards on Cover Page
     card_w = 278
@@ -302,7 +302,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     kpis = [
         ("3 節點", "異質雲端隔離架構"),
         ("省 91%", "日費 $3.00 → $0.27"),
-        ("0 次", "未授權實盤異動"),
+        ("0 次", "未授權正式環境異動"),
         ("100%", "測試與靜態分析通過"),
     ]
     for i, (val, lbl) in enumerate(kpis):
@@ -330,7 +330,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     draw_bullet_list(c, 54, 364, [
         ("每小時唯讀完整性稽核（:20 Cron）", "跨節點巡檢健康狀態、時鐘誤差、磁碟水位與流量配額，嚴格唯讀不寫入。"),
         ("每日 08:00 結論先行決策簡報", "自動濃縮過夜動態，僅將「Tier-1／硬上限／雙 AI 分歧」提報人類拍板。"),
-        ("獨立對抗式審查官（Peer Reviewer）", "專門挑戰夥伴模型假設，檢核樣本外信賴區間與留一法穩健度。"),
+        ("獨立交叉審查官（Peer Reviewer）", "專門挑戰夥伴模型假設，檢核測試覆蓋、靜態分析警告與資源水位邊界。"),
     ], 394, title_size=10.8, body_size=9.5, gap=10, dot_color=C_BLUE)
 
     # Right Card: Partner Models (Claude + Codex)
@@ -343,7 +343,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(512, 393, "透過 partner_provider.py 統一抽象 · 24/7 常駐雙守護行程")
     draw_bullet_list(c, 512, 364, [
         ("Captain Supervisor（自適應定期稽核）", "依配額梯 2h–12h 排程檢視系統異常、撰寫鑑識報告與提出修補草案。"),
-        ("R&D Worker（優先權任務佇列）", "在 AMPLE 狀態下於離線沙盒執行單元測試、clippy 與統計檢定驗證。"),
+        ("R&D Worker（優先權任務佇列）", "在 AMPLE 狀態下於離線沙盒執行單元測試、clippy 與資源水位冒煙驗證。"),
         ("跨廠商零停機熱切換（Failover）", "一鍵於 Anthropic Claude 與 OpenAI Codex 之間切換，徹底解決單一廠商限流斷線。"),
     ], 394, title_size=10.8, body_size=9.5, gap=10, dot_color=C_PURPLE)
 
@@ -375,18 +375,18 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     draw_card(c, 36, 376, 888, 66, bg=C_EMERALD_BG, border=C_EMERALD)
     c.setFont(F_BOLD, 12.5)
     c.setFillColor(C_EMERALD)
-    c.drawString(54, 419, "明確目標使用者：個人／小型團隊之 24/7 自動化與量化系統維運開發者")
+    c.drawString(54, 419, "明確目標使用者：個人／小型團隊之 24/7 自動化系統維運開發者")
     c.setFont(F_REG, 10.3)
     c.setFillColor(C_SLATE)
-    c.drawString(54, 394, "這類使用者需要全天候監控系統穩定度、持續驗證程式改進、嚴格防止未授權部署，同時必須將每月雲端 VPS 費用控制在極低預算內。")
+    c.drawString(54, 394, "這類使用者需要全天候監控系統穩定度、持續驗證程式改進、嚴格防止未授權部署，同時必須將每日雲端 VPS 費用控制在極低預算內。")
 
     # 4 Pain Point -> Solution Cards (2x2 Grid)
     cards = [
-        ("痛點 1：24/7 跨雲監控人力吃緊", "個人無法半夜盯盤與檢查主機磁碟／時鐘／行程崩潰。",
+        ("痛點 1：24/7 跨雲監控人力吃緊", "個人無法半夜持續監看主機磁碟、時鐘偏移、流量與服務行程異常。",
          "解法：Gemini 每小時唯讀巡檢＋每日 08:00 結論先行決策簡報，人工每天只需花 3 分鐘拍板。", C_BLUE),
-        ("痛點 2：不敢讓 AI 直接修改正式環境", "單一 LLM 容易出現確認偏誤、過度擬合或誤改硬上限。",
-         "解法：兩層式治理（Tier-1 強制人類拍板）＋雙 AI 對抗式審查＋100% 測試／回滾防線。", C_AMBER),
-        ("痛點 3：雲端高配 VPS 帳單昂貴", "編譯、離線回測、AI 代理與實盤同機部署，日費高達 $3.00/天（$90/月）。",
+        ("痛點 2：不敢讓 AI 直接修改正式環境", "單一 LLM 容易出現確認偏誤、遺漏邊界條件或誤改安全上限。",
+         "解法：兩層式治理（Tier-1 強制人類拍板）＋雙 AI 交叉審查＋100% 測試／回滾防線。", C_AMBER),
+        ("痛點 3：雲端高配 VPS 帳單昂貴", "編譯、離線驗證、AI 代理與正式服務同機部署，日費高達 $3.00/天（$90/月）。",
          "解法：AI 驅動三節點異質分工＋計量拒絕＋流量守門員，將日費壓降至 $0.27/天（實省 91%）。", C_EMERALD),
         ("痛點 4：單一模型 API 限流導致排程中斷", "綁死單一 LLM 供應商遇 429 限流或額度耗盡時，24/7 監控與研發流程立即停擺。",
          "解法：統一限流偵測＋雙向調速梯（2h→12h）＋Claude／Codex 零停機熱切換，維持全天候不斷線。", C_PURPLE),
@@ -407,7 +407,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 4: ARCHITECTURE DIAGRAM =================
-    draw_slide_chrome(c, 4, total, "系統架構總覽", "四層解耦架構：AI 治理大腦 × 三節點 FinOps × Rust 骨架", "純框架邊界 · 零策略耦合")
+    draw_slide_chrome(c, 4, total, "系統架構總覽", "四層解耦架構：AI 治理大腦 × 三節點 FinOps × Rust 骨架", "純基礎設施邊界 · 模組化解耦")
     draw_image_fit(c, ASSETS / "fig_architecture.png", 36, 98, 888, 350, border=C_BLUE)
 
     # Bottom 4-Layer Strip
@@ -430,7 +430,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 5: PROMPTING & TWO-TIER GOVERNANCE =================
-    draw_slide_chrome(c, 5, total, "內容三 · 專案重點 (1)", "Prompt 引導演進：兩層式治理與雙 AI 對抗式審查", "調整與引導過程 ＋ 實測畫面")
+    draw_slide_chrome(c, 5, total, "內容三 · 專案重點 (1)", "Prompt 引導演進：兩層式治理與雙 AI 交叉審查", "調整與引導過程 ＋ 實測畫面")
 
     # Left: Prompt & Governance Iteration Process
     draw_card(c, 36, 54, 382, 390, bg=C_WHITE, border=C_BORDER, accent_color=C_AMBER)
@@ -438,10 +438,10 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.setFillColor(C_NAVY)
     c.drawString(52, 416, "Prompt 與治理規則的三階段迭代")
     draw_bullet_list(c, 52, 386, [
-        ("階段 1：單一對話 → 結構化協作看板", "初期單模型容易忘記前因並重複提出失敗想法；改以共享 collab_board.md 強制記錄每輪證據與簽核狀態。"),
-        ("階段 2：導入對抗式審查 Prompt 契約", "明確指令要求另一模型『主動尋找過擬合、樣本外失真與風險盲點』，不再一味附和提案。"),
-        ("階段 3：兩層式權限切分（Two-Tier）", "Tier-1 核心正式環境與硬上限永遠升級至 08:00 人類清單；Tier-2 須 100% 測試＋0 警告＋正 95% CI＋留一法達標＋雙 AI JOINT AGREE。"),
-        ("反過擬合把關成效", "透過硬證據門檻與雙模型交叉檢核，成功駁回多項看似『越快越好』實則樣本外轉負（LOO 0%）的假優化。"),
+        ("階段 1：單一對話 → 結構化協作看板", "初期單模型容易遺忘前因並重複提出失效提案；改以共享 collab_board.md 強制記錄每輪驗證證據與簽核狀態。"),
+        ("階段 2：導入交叉審查 Prompt 契約", "明確指令要求另一模型『主動檢核邊界條件、測試覆蓋率與節點資源風險』，打破單一模型確認偏誤。"),
+        ("階段 3：兩層式權限切分（Two-Tier）", "Tier-1 核心正式環境與硬上限永遠升級至 08:00 人類清單；Tier-2 須 100% 測試＋0 警告＋沙盒通過＋雙 AI JOINT AGREE。"),
+        ("工程門檻強制執行", "未通過靜態檢查、離線沙盒或任一方 AI 否決的變更直接 REJECT，並強制綁定原子備份與回滾計畫。"),
     ], 350, title_size=10.5, body_size=9.2, gap=10, dot_color=C_AMBER)
 
     # Right: Real Screenshot
@@ -449,7 +449,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     draw_card(c, 432, 54, 492, 48, bg=C_AMBER_BG, border=C_AMBER)
     draw_wrapped(
         c, 444, 83,
-        "截圖說明：governance_engine.py 實測 5 種邊界提案——Tier-1（PR-101）、硬上限（PR-104）與意見分歧（PR-105）皆強制升級人類；過擬合（PR-103）直接 REJECT。",
+        "截圖說明：governance_engine.py 實測 5 種邊界提案——Tier-1（PR-101）、硬上限（PR-104）與意見分歧（PR-105）皆強制升級人類；沙盒失敗（PR-103）直接 REJECT。",
         F_REG, 9.0, 468, C_NAVY, leading=13.5,
     )
 
@@ -489,8 +489,8 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     # Bottom: 5 Concrete AI Cost-Saving Mechanisms
     fin_cards = [
-        ("1. Rust + mmap 輕量化降階", "AI 協助以純 Rust 重構並剖析 RssAnon，實盤常駐僅 1.7G，順利降階塞進超低價 AWS ARM64 節點。"),
-        ("2. 三節點異質卸載分工", "重算編譯與雙 AI 卸載至平價 Contabo；公開情資與 VPN 移至含 1.5TB 流量的低價 Lightsail，日費僅 $0.27。"),
+        ("1. Rust + mmap 輕量化降階", "AI 協助以純 Rust 重構並剖析 RssAnon，正式服務常駐僅 1.7G，順利降階塞進超低價 AWS ARM64 節點。"),
+        ("2. 三節點異質卸載分工", "重算編譯與雙 AI 卸載至平價 Contabo；公開遙測與 VPN 移至含 1.5TB 流量的低價 Lightsail，日費僅 $0.27。"),
         ("3. AI 事前「計量拒絕」", "部署前即測出某高頻流將破 1.8TB/月、離線重播達 422.8 MiB 會 OOM，直接駁回避免超額帳單。"),
         ("4. 自動化流量與磁碟守門", "部署 vpn-quota-guard（實測僅用 6.4%）＋ Janitor／disk-cleanup.timer，EBS 穩居 43–55% 免擴容。"),
         ("5. AI 自我節流省 Token", "配額吃緊時自動退回精簡唯讀 CONSERVE 模式並善用雙訂閱備援，連同 AI API 開銷一併壓低。"),
@@ -507,7 +507,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 8: RUST SKELETON & REAL TEST SCREENSHOT =================
-    draw_slide_chrome(c, 8, total, "內容三 · 專案重點 (4)", "策略無關之 Rust 執行骨架與自動化測試驗證", "零選幣邏輯 · 零下單邏輯 · 100% PASS")
+    draw_slide_chrome(c, 8, total, "內容三 · 專案重點 (4)", "模組化 Rust 高可靠執行骨架與自動化測試驗證", "純基礎設施骨架 · 100% PASS")
 
     # Left: Rust Skeleton Architecture (3 Crates)
     draw_card(c, 36, 54, 370, 390, bg=C_WHITE, border=C_BORDER, accent_color=C_EMERALD)
@@ -516,7 +516,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(52, 416, "開源 Rust 執行骨架（3 個純框架 Crate）")
     draw_bullet_list(c, 52, 386, [
         ("framework-core（核心安全不變量）", "實作 ClockGuard（時鐘偏移防護）、KillSwitch（硬上限／連敗熔斷）與防竄改 FNV-1a 雜湊鏈 AuditLedger。"),
-        ("framework-traits（純外掛邊界介面）", "僅定義 DecisionPlugin 與 ExecutionSink 生命週期契約，並提供 NoOp 替身；嚴格抽離一切選幣與下單程式碼。"),
+        ("framework-traits（純外掛邊界介面）", "僅定義 DecisionPlugin 與 ExecutionSink 生命週期契約，並提供 NoOp 替身，使底層骨架與上層應用完全解耦。"),
         ("framework-runtime（唯讀稽核與續跑）", "實作 IntegrityAuditor 唯讀健康探針，並驗證『快照＋尾段事件』重啟後雜湊鏈與連續執行逐位一致。"),
         ("跨平台 ARM64 友善", "零 C 相依、零非必要外部套件，支援於 Contabo 編譯驗證並穩定部署至低功耗 Graviton2 節點。"),
     ], 338, title_size=10.5, body_size=9.2, gap=10, dot_color=C_EMERALD)
@@ -590,9 +590,9 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
             C_PURPLE,
         ),
         (
-            "問題 2：單一 AI 陷入「越快越好」與過度擬合陷阱",
-            "早期 AI 曾提出看似直覺的『零延遲喚醒』與多組過濾規則，但未做嚴格樣本外切分與留一法驗證。",
-            "強制導入雙模型對抗式審查與硬證據門檻（95% CI 下界 > 0、留一法達標）；成功攔截多項實際樣本外轉負（LOO 0%）的假優化。",
+            "問題 2：單一 AI 容易產生確認偏誤與未驗證變更",
+            "單一模型審查自己撰寫的修補或設定檔時，容易遺漏邊界條件、靜態檢查警告或節點資源超標風險。",
+            "強制導入雙模型交叉審查（Gemini × Claude/Codex）＋離線沙盒 100% 測試與 0 警告門檻，未通過或單方否決直接駁回。",
             C_RED,
         ),
         (
@@ -633,8 +633,8 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
             C_BLUE,
             C_BLUE_BG,
             [
-                ("安全優先於全自動速度", "刻意犧牲『AI 即時自動上線 Tier-1』的便利，換取零未授權實盤異動與可追溯的人類簽核。"),
-                ("雙模型 Token 成本 vs 審查品質", "雙 AI 互審雖多耗一倍驗證 Token，但透過 CONSERVE 節流與攔截過擬合損失，整體 ROI 顯著為正。"),
+                ("安全優先於全自動速度", "刻意犧牲『AI 即時自動上線 Tier-1』的便利，換取零未授權正式環境異動與可追溯的人類簽核。"),
+                ("雙模型 Token 成本 vs 審查品質", "雙 AI 互審雖多耗一倍驗證 Token，但透過 CONSERVE 節流與事前攔截異常變更，整體維護成本顯著降低。"),
                 ("異質多節點省費 vs 維運複雜度", "拆分三台異質主機雖增加跨節點同步成本，但搭配自動化唯讀稽核與清理排程，換得日費狂省 91% 的長期優勢。"),
             ],
         ),
@@ -643,7 +643,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
             C_AMBER,
             C_AMBER_BG,
             [
-                ("硬風控上限仍仰賴人工校準", "系統可保護硬上限不被 AI 突破，但上限本身仍須由人類依資金規模與市場波動定期檢視。"),
+                ("硬安全上限仍仰賴人工校準", "系統可保護硬上限不被 AI 突破，但上限本身仍須由人類依系統規模與負載變化定期檢視。"),
                 ("多雲節點拓撲為靜態配置", "三節點分工規則目前定義於靜態設定檔，尚無法依即時雲端價格自動動態開關機。"),
                 ("治理操作偏重終端與文字檔", "協作看板與 08:00 決策清單以 Markdown 呈現，對非工程師使用者的操作門檻仍偏高。"),
             ],
@@ -654,7 +654,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
             C_EMERALD_BG,
             [
                 ("自動化混沌演練（Chaos Testing）", "定期在離線沙盒注入模擬斷線、429 風暴與時鐘漂移，持續驗證熔斷與切換回復時間。"),
-                ("彈性 Spot／按需運算排程", "結合雲端 API，僅在執行重型回測或編譯時動態啟動臨時節點，結束立即釋放再降 30% 費用。"),
+                ("彈性 Spot／按需運算排程", "結合雲端 API，僅在執行重型編譯或驗證時動態啟動臨時節點，結束立即釋放再降 30% 費用。"),
                 ("Web 互動治理與簽核儀表板", "將 08:00 決策選單與雙 AI 辯論紀錄整合為行動端單鍵核准介面，並串接即時費用告警。"),
             ],
         ),
@@ -681,7 +681,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(56, 408, "核心結論：生成式 AI 不只用來寫程式，更能成為 24/7 系統的『治理防線』與『雲端省錢大腦』")
     draw_wrapped(
         c, 56, 382,
-        "透過 Gemini＋Claude/Codex 雙模型對抗審查、兩層式人類把關、自適應配額熱切換、三節點 AI FinOps（日費 $3.00 → $0.27 省 91%）以及策略無關之 Rust 執行骨架，成功兼顧系統安全、維運效率、極低雲端成本與開源可重現性。",
+        "透過 Gemini＋Claude/Codex 雙模型交叉審查、兩層式人類把關、自適應配額熱切換、三節點 AI FinOps（日費 $3.00 → $0.27 省 91%）以及模組化 Rust 執行骨架，成功兼顧系統安全、維運效率、極低雲端成本與開源可重現性。",
         F_REG, 10.6, 848, C_LIGHT_TEXT, leading=16,
     )
 
@@ -692,7 +692,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(54, 294, "作業繳交項目與評分標準完整對應")
     checks = [
         ("專案完整度 (35%)", "GitHub 純框架＋Python/Rust 雙測試 100% PASS＋Colab 4 實驗免金鑰完整重現。"),
-        ("創意與實用性 (35%)", "雙 AI 對抗審查防過擬合＋跨供應商無縫切換＋AI 驅動三節點 FinOps 日費從 $3.00 降至 $0.27（省 91%）。"),
+        ("創意與實用性 (35%)", "雙 AI 交叉審查防誤判＋跨供應商無縫切換＋AI 驅動三節點 FinOps 日費從 $3.00 降至 $0.27（省 91%）。"),
         ("反思說明含 Demo (30%)", "完整剖析 4 大實戰難題、設計取捨、目前限制與未來藍圖，並附 3 分鐘內 YouTube 實機 Demo。"),
     ]
     cy = 266

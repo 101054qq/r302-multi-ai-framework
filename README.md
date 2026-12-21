@@ -1,13 +1,12 @@
 # R302 Multi-AI Governance & Cloud FinOps Framework
 
-> **策略無關（Strategy-Agnostic）之多 AI 協作自治維運、跨模型配額備援、三節點 VPS 省費治理與高可靠 Rust 執行骨架**
+> **多 AI 協作自治維運、跨模型配額備援、三節點 VPS 省費治理與高可靠 Rust 執行骨架**
 >
 > [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/101054qq/r302-multi-ai-framework/blob/main/notebooks/R302_Multi_AI_Framework_Demo.ipynb)
 > [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **安全與開源邊界聲明（Security & Scope Notice）**  
-> 本專案為**純系統框架開源版本**，專注於多 AI 代理協作治理、雲端 VPS 成本優化（FinOps）與高可靠執行骨架設計。  
-> **刻意移除所有商業選幣邏輯、交易策略演算法、下單執行程式碼、交易所 API 金鑰與私密主機資訊**；Rust 骨架僅提供純介面 Trait、確定性安全防線與 `NoOp` 測試替身。
+> 本專案為**純系統基礎架構開源版本**，專注於多 AI 代理協作治理、雲端 VPS 成本優化（FinOps）與高可靠執行骨架設計，完全不含任何商業應用邏輯、API 金鑰或私密主機資訊；Rust 骨架僅提供純介面 Trait、確定性安全防線與 `NoOp` 測試替身。
 
 ---
 
@@ -18,12 +17,12 @@
    - **雙備援工程師夥伴（Anthropic Claude Code CLI / OpenAI Codex CLI）**：24/7 常駐執行 `Captain Supervisor` 與 `R&D Worker` 佇列任務；透過 [`brain/partner_provider.py`](brain/partner_provider.py) 與 [`brain/switch_partner_provider.sh`](brain/switch_partner_provider.sh) 支援零停機熱切換。
 2. **兩層式風險權限分級（Two-Tier Governance）**
    - **Tier 1（核心實盤／硬風險上限）**：強制 **Human-in-the-Loop**，AI 僅能離線驗證與提案，絕不允許自動部署。
-   - **Tier 2（低風險有界模組）**：須同時滿足「100% 單元測試＋靜態檢查 0 警告＋樣本外 95% 信賴區間為正＋留一法穩健度達標＋雙 AI `JOINT AGREE`＋原狀備份與回滾線」才放行。
+   - **Tier 2（低風險有界模組）**：須同時滿足「100% 單元測試＋靜態檢查 0 警告＋離線沙盒冒煙與資源水位驗證通過＋雙 AI `JOINT AGREE`＋原狀備份與回滾計畫」才放行。
 3. **AI 驅動三節點 VPS 省費架構（日費從 \$3.00 降至 \$0.27，實省 91%！）**
-   - 將重運算（編譯／回測／雙 AI）、輕量隔離執行（ARM64 Graviton2）、邊緣公開情資雷達拆分至三台異質節點，並由 AI 實作**「計量拒絕（Metered Rejection）」**、**1.5 TB 流量配額守門員**與**磁碟自動清理排程**，成功把雲端日費從 **\$3.00/天（\$90/月）** 壓降至 **\$0.27/天（\$8.1/月，省 91%）**。詳見 [`docs/VPS_FINOPS_COST_SAVING.md`](docs/VPS_FINOPS_COST_SAVING.md)。
+   - 將重運算（編譯／離線驗證／雙 AI）、輕量隔離執行（ARM64 Graviton2）、邊緣公開遙測雷達拆分至三台異質節點，並由 AI 實作**「計量拒絕（Metered Rejection）」**、**1.5 TB 流量配額守門員**與**磁碟自動清理排程**，成功把雲端日費從 **\$3.00/天（\$90/月）** 壓降至 **\$0.27/天（\$8.1/月，省 91%）**。詳見 [`docs/VPS_FINOPS_COST_SAVING.md`](docs/VPS_FINOPS_COST_SAVING.md)。
 4. **雙向自適應 AI 配額調速（Adaptive Cadence Ladder）**
    - 偵測任一模型限流（HTTP 429 / usage limit）時自動沿 `[2h → 4h → 6h → 8h → 12h]` 降速進入精簡 `CONSERVE` 模式，連續 3 次乾淨週期自動回升 `AMPLE`，避免 Token 浪費與排程中斷。
-5. **高可靠 Rust 執行骨架（Zero Strategy / Zero Order Logic）**
+5. **高可靠 Rust 執行骨架（Pure Infrastructure Skeleton）**
    - 提供 `ClockGuard`（時鐘偏移防護）、`KillSwitch`（硬上限熔斷狀態機）、`AuditLedger`（防竄改雜湊鏈帳本＋快照續跑）、`IntegrityAuditor`（唯讀健康稽核）及純 Plug-in Trait 介面。
 
 ---
@@ -77,7 +76,7 @@ r302-multi-ai-framework/
 │   ├── switch_partner_provider.sh      # 零停機熱切換腳本（Claude <-> Codex）
 │   ├── hourly_sync.example.sh          # Gemini 每小時唯讀稽核 Cron 範本（含 flock 防重入）
 │   └── morning_briefing.example.sh     # 每日 08:00 結論先行決策簡報範本
-├── rust-skeleton/                      # 純框架 Rust 執行骨架（零選幣／零下單邏輯）
+├── rust-skeleton/                      # 純框架 Rust 執行骨架（核心安全不變量與純介面 Trait）
 │   └── crates/
 │       ├── framework-core/             # ClockGuard、KillSwitch、防竄改 AuditLedger
 │       ├── framework-traits/           # 純 Plug-in Trait 介面＋NoOp 測試替身
@@ -109,7 +108,7 @@ cargo test --workspace
 ### 3. 一鍵在 Google Colab 互動體驗（無需任何 API 金鑰）
 直接點選上方 **Open in Colab** 徽章，或開啟 [`notebooks/R302_Multi_AI_Framework_Demo.ipynb`](notebooks/R302_Multi_AI_Framework_Demo.ipynb)，即可於瀏覽器內互動驗證：
 - 雙 AI 自適應配額調速梯與跨模型切換模擬
-- 兩層治理與反過度擬合提案審查閘門
+- 兩層治理與雙 AI 程式碼／設定變更審查閘門
 - AI 三節點 VPS 省費（FinOps）與計量拒絕（Metered Rejection）模擬與成本圖表
 
 ---

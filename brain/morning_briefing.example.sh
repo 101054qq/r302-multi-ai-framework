@@ -13,7 +13,7 @@ Summarize ONLY high-impact decisions requiring human sign-off at the top (with e
   0. Decisions Pending Human Approval (Tier-1 changes, hard risk-ceiling changes, or dual-AI disagreements)
   1. Overnight Autonomous Hygiene & 3-Node Cloud Health (CPU, RAM, Disk, Egress Quota Guard, Chrony clock)
   2. Production Read-Only Integrity Audit Summary (PASS/FAIL, zero unauthorized changes)
-  3. Overnight Dual-AI R&D Summary (including rejected overfit candidates for full transparency)'
+  3. Overnight Dual-AI Maintenance & Verification Summary (including rejected unverified proposals for transparency)'
 
 # agy -p "$PROMPT" --print-timeout 20m > "$OUT"
 echo "# Morning Briefing Template ($(date '+%Y-%m-%d'))" > "$OUT"

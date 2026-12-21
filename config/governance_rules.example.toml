@@ -1,5 +1,5 @@
 # Two-Tier Multi-AI Governance Policy Template
-# Strategy-agnostic: governs deployment authority & verification gates only.
+# Pure infrastructure governance: controls deployment authority & engineering gates only.
 
 [governance]
 primary_reviewer = "gemini_antigravity"
@@ -17,11 +17,10 @@ autonomous_deploy_allowed = true
 require_dual_ai_joint_agree = true
 require_unit_tests_100pct = true
 require_zero_linter_warnings = true
-require_oos_ci_lower_positive = true
-min_leave_one_out_pass_ratio = 0.85
+require_sandbox_check_pass = true
 require_atomic_backup_and_rollback = true
 
-[hard_risk_ceilings]
+[hard_safety_ceilings]
 # Any change to hard ceilings automatically escalates to Human-in-the-Loop
 allow_ai_to_raise_ceilings = false
 max_clock_offset_ms = 50

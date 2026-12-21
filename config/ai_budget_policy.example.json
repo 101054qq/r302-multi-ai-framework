@@ -22,7 +22,7 @@
     "Auto-recover cadence downward after 3 consecutive clean ticks without rate-limit pressure."
   ],
   "finops_multi_vps_policy": {
-    "node_a_rd_brain": "Budget High-RAM VPS (6 vCPU / 12 GiB RAM): heavy builds, offline backtests, 24/7 Multi-AI daemons.",
+    "node_a_rd_brain": "Budget High-RAM VPS (6 vCPU / 12 GiB RAM): heavy builds, offline CI verification, 24/7 Multi-AI daemons.",
     "node_b_prod_isolated": "Low-Cost ARM64 Production Node (2 vCPU / 3.8 GiB RAM): strictly isolated Rust binary, ZERO offline workloads.",
     "node_c_edge_radar": "Low-Cost Edge Node (2 vCPU / 909 MiB RAM, 0 Swap, 1.5 TB transfer): telemetry radar + VPN + automated quota guard + janitor."
   }
