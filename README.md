@@ -37,7 +37,7 @@ flowchart TB
     subgraph NodeA["Node A: 高性價比研發節點 (Contabo 6 vCPU / 12 GiB)"]
         Gemini["Google Gemini (Antigravity CLI)\n每小時唯讀稽核 + 08:00 晨報"]
         Partner["Partner AI (Claude Code / OpenAI Codex)\n24/7 Captain Supervisor + R&D Worker"]
-        Board["雙 AI 協作看板 & 兩層治理閘門\n(465+ 輪對抗式審查)"]
+        Board["雙 AI 協作看板 & 兩層治理閘門\n(對抗式審查與硬證據把關)"]
         Budget["Adaptive Budget Engine\n(2h->4h->6h->8h->12h 自適應調速)"]
         Build["ARM64 交叉編譯 & 離線驗證沙盒"]
         Gemini <--> Board
@@ -118,7 +118,6 @@ cargo test --workspace
 
 | 指標項目 | 實測表現 |
 | :--- | :--- |
-| 雙 AI 累計對抗式審查輪次 | **465+ 輪**（成功攔截多項負期望值／過擬合提案） |
 | 雲端 VPS 日費優化（AI FinOps） | **\$3.00/天 → \$0.27/天（實省 91.0%，月費 \$90 → \$8.1）** |
 | 邊緣節點流量配額使用率 | **96.25 / 1,500 GB（6.42%，Guard: NORMAL）** |
 | 實盤隔離節點穩定度 | **ARM64 `t4g.medium` 長期零重啟（`NRestarts = 0`），RAM `1.7 / 3.7 GB`** |

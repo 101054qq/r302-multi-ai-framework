@@ -300,7 +300,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     # Bottom KPI Strip
     kpis = [
-        ("465+ 輪", "雙 AI 對抗審查"),
+        ("3 節點", "異質雲端隔離架構"),
         ("省 91%", "日費 $3.00 → $0.27"),
         ("0 次", "未授權實盤異動"),
         ("100%", "測試與靜態分析通過"),
@@ -385,7 +385,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
         ("痛點 1：24/7 跨雲監控人力吃緊", "個人無法半夜盯盤與檢查主機磁碟／時鐘／行程崩潰。",
          "解法：Gemini 每小時唯讀巡檢＋每日 08:00 結論先行決策簡報，人工每天只需花 3 分鐘拍板。", C_BLUE),
         ("痛點 2：不敢讓 AI 直接修改正式環境", "單一 LLM 容易出現確認偏誤、過度擬合或誤改硬上限。",
-         "解法：兩層式治理（Tier-1 強制人類拍板）＋雙 AI 對抗審查（465+ 輪）＋100% 測試／回滾防線。", C_AMBER),
+         "解法：兩層式治理（Tier-1 強制人類拍板）＋雙 AI 對抗式審查＋100% 測試／回滾防線。", C_AMBER),
         ("痛點 3：雲端高配 VPS 帳單昂貴", "編譯、離線回測、AI 代理與實盤同機部署，日費高達 $3.00/天（$90/月）。",
          "解法：AI 驅動三節點異質分工＋計量拒絕＋流量守門員，將日費壓降至 $0.27/天（實省 91%）。", C_EMERALD),
         ("痛點 4：開源展示與商業機密難以兼得", "直接公開實盤倉庫會外洩選幣邏輯、下單演算法與金鑰。",
@@ -430,7 +430,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 5: PROMPTING & TWO-TIER GOVERNANCE =================
-    draw_slide_chrome(c, 5, total, "內容三 · 專案重點 (1)", "Prompt 引導演進：兩層式治理與 465+ 輪雙 AI 對抗審查", "調整與引導過程 ＋ 實測畫面")
+    draw_slide_chrome(c, 5, total, "內容三 · 專案重點 (1)", "Prompt 引導演進：兩層式治理與雙 AI 對抗式審查", "調整與引導過程 ＋ 實測畫面")
 
     # Left: Prompt & Governance Iteration Process
     draw_card(c, 36, 54, 382, 390, bg=C_WHITE, border=C_BORDER, accent_color=C_AMBER)
@@ -441,7 +441,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
         ("階段 1：單一對話 → 結構化協作看板", "初期單模型容易忘記前因並重複提出失敗想法；改以共享 collab_board.md 強制記錄每輪證據與簽核狀態。"),
         ("階段 2：導入對抗式審查 Prompt 契約", "明確指令要求另一模型『主動尋找過擬合、樣本外失真與風險盲點』，不再一味附和提案。"),
         ("階段 3：兩層式權限切分（Two-Tier）", "Tier-1 核心正式環境與硬上限永遠升級至 08:00 人類清單；Tier-2 須 100% 測試＋0 警告＋正 95% CI＋留一法達標＋雙 AI JOINT AGREE。"),
-        ("真實攔截成效", "465+ 輪對抗審查中，成功駁回多項看似『越快越好』實則樣本外轉負（LOO 0%）的假優化。"),
+        ("反過擬合把關成效", "透過硬證據門檻與雙模型交叉檢核，成功駁回多項看似『越快越好』實則樣本外轉負（LOO 0%）的假優化。"),
     ], 350, title_size=10.5, body_size=9.2, gap=10, dot_color=C_AMBER)
 
     # Right: Real Screenshot
@@ -561,7 +561,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.setFillColor(HexColor("#34d399"))
     c.drawString(608, 194, "實務長期運行驗證數據（去敏）")
     stats = [
-        ("雙 AI 對抗式審查輪次", "465+ 輪"),
+        ("跨模型熱切換備援", "Claude / Codex 零停機"),
         ("VPS 雲端日費優化", "$3.00 → $0.27 (-91%)"),
         ("AWS 隔離節點重啟次數", "NRestarts = 0"),
         ("系統時鐘同步精度", "Chrony < 2 µs"),

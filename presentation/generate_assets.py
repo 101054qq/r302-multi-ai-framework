@@ -105,7 +105,7 @@ def make_architecture_diagram() -> None:
              "24/7 雙備援夥伴\nCaptain + R&D Worker\n一鍵熱切換防斷線",
              fc="#ffffff", ec="#7c3aed", title_c="#5b21b6", title_fs=9.3, body_fs=7.6, title_pad=0.024, body_pad=0.072)
     draw_box(ax, 0.035, 0.24, 0.385, 0.16,
-             "兩層治理與雙 AI 對抗審查看板（465+ 輪）",
+             "兩層治理與雙 AI 對抗審查看板",
              "100% 測試＋0 警告＋樣本外 95% CI＋留一法穩健度＋JOINT AGREE",
              fc="#ffffff", ec="#0284c7", title_c="#0369a1", title_fs=9.0, body_fs=7.4, title_pad=0.028, body_pad=0.088)
     draw_box(ax, 0.035, 0.068, 0.385, 0.13,
@@ -351,7 +351,7 @@ def make_governance_screenshot() -> None:
         ge.ChangeProposal("PR-105", "Dual-AI split on trade-off", ge.TargetTier.TIER2_BOUNDED_AUX, False, True, True, True, 0.92, "AGREE", "UNCERTAIN", True),
     ]
     lines = [
-        ("$ python3 -m governance_engine --verify-board (465+ Rounds Protocol)", "#38bdf8"),
+        ("$ python3 -m governance_engine --verify-board (Two-Tier Governance)", "#38bdf8"),
         ("========================================================================", "#475569"),
         ("ID      | Tier            | Verdict                      | Governance Guard", "#cbd5e1"),
         ("--------+-----------------+------------------------------+------------------", "#475569"),
@@ -372,7 +372,7 @@ def make_governance_screenshot() -> None:
 
     lines.extend([
         ("------------------------------------------------------------------------", "#475569"),
-        ("[Board Excerpt] Round 465 · Gemini <-> Partner Adversarial Peer Review:", "#a78bfa"),
+        ("[Board Excerpt] Gemini <-> Partner Adversarial Peer Review:", "#a78bfa"),
         ("  * Blocked 6+ overfit candidates (95% CI negative / LOO 0% -> REJECT)", "#f87171"),
         ("  * Tier-1 core production: 0 unauthorized deploys (100% Human-Gated)", "#4ade80"),
         ("  * Daily 08:00 Answer-First Menu: 0 unresolved hard-ceiling conflicts", "#38bdf8"),
