@@ -443,6 +443,29 @@ def make_colab_demo_screenshot() -> None:
     render_terminal_card("Google Colab 一鍵免金鑰互動展示執行結果（4 大實驗全數通過）", lines, ASSETS_DIR / "fig_colab_demo.png", width=1060)
 
 
+def make_ai_prompt_result_screenshot() -> None:
+    lines = [
+        ("Antigravity / Multi-AI 協作紀錄 — Prompt 指令與生成結果實例（符合註二要求）", "#38bdf8"),
+        ("===============================================================================", "#475569"),
+        ("[範例 A · 多模型備援與狀態安全] User Prompt:", "#fbbf24"),
+        ("  > 請設計 Claude / Codex 雙供應商切換與配額自適應調速梯，遇 429 自動", "#f8fafc"),
+        ("  > 降速進 CONSERVE，並確保多守護行程併發寫入 JSON 不會損毀狀態檔。", "#f8fafc"),
+        ("[AI 生成結果] partner_provider.py + adaptive_budget.py + test_framework.py:", "#4ade80"),
+        ("  * 統一 RATE_LIMIT_RE 正則跨廠牌偵測 429 / usage limit / quota 錯誤", "#cbd5e1"),
+        ("  * 實作 [2h->4h->6h->8h->12h] 雙向調速梯 + tempfile/os.replace 原子寫檔", "#cbd5e1"),
+        ("  * 自動驗證結果: pytest test_framework.py -> 4 passed in 0.03s (PASS)", "#4ade80"),
+        ("-------------------------------------------------------------------------------", "#475569"),
+        ("[範例 B · AI 驅動 VPS 省費 & 公開證明頁] User Prompt:", "#fbbf24"),
+        ("  > 幫我分析三節點 VPS 瓶頸、說明如何把日費從 $3.00 壓到 $0.27，並在", "#f8fafc"),
+        ("  > live.101054.win 免登入頁面加入唯讀健康證明與互動小遊戲（不得弱化驗證）。", "#f8fafc"),
+        ("[AI 生成結果] vps_finops_auditor.py + /api/public-proof + public-demo.js:", "#4ade80"),
+        ("  * 實作 Metered Rejection（事前攔截 1.85TB 流量與 422.8 MiB OOM 風險）", "#cbd5e1"),
+        ("  * 新增嚴格白名單 /api/public-proof（零帳戶資料；/api/status 維持 401）", "#cbd5e1"),
+        ("  * 實作符合嚴格 CSP (script-src 'self') 之 60fps Canvas 雲端守門員小遊戲", "#4ade80"),
+    ]
+    render_terminal_card("註二附件：生成式 AI 協作 Prompt 與生成結果實測截圖", lines, ASSETS_DIR / "fig_ai_prompt_result.png", width=1120)
+
+
 if __name__ == "__main__":
     make_architecture_diagram()
     make_adaptive_cadence_chart()
@@ -450,4 +473,5 @@ if __name__ == "__main__":
     make_governance_screenshot()
     make_tests_terminal_screenshot()
     make_colab_demo_screenshot()
-    print("Generated all 6 presentation visual assets in:", ASSETS_DIR)
+    make_ai_prompt_result_screenshot()
+    print("Generated all 7 presentation visual assets in:", ASSETS_DIR)

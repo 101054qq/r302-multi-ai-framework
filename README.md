@@ -3,6 +3,7 @@
 > **多 AI 協作自治維運、跨模型配額備援、三節點 VPS 省費治理與高可靠 Rust 執行骨架**
 >
 > [![Demo Video (YouTube)](https://img.shields.io/badge/YouTube-3min%20Demo%20Video-red?logo=youtube)](https://youtu.be/z2pR6XYlD98)
+> [![Live Proof & Mini-Game](https://img.shields.io/badge/Live%20Proof%20%26%20Game-live.101054.win-10b981)](https://live.101054.win/)
 > [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/101054qq/r302-multi-ai-framework/blob/main/notebooks/R302_Multi_AI_Framework_Demo.ipynb)
 > [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 

@@ -194,19 +194,19 @@ def draw_link_card(
 ) -> None:
     draw_card(c, x, y, w, h, bg=HexColor("#1e293b"), border=accent, radius=10)
     c.setFillColor(accent)
-    c.roundRect(x + 14, y + h - 28, c.stringWidth(badge, F_BOLD, 9) + 18, 18, 9, stroke=0, fill=1)
-    c.setFont(F_BOLD, 9)
+    c.roundRect(x + 11, y + h - 26, c.stringWidth(badge, F_BOLD, 8.2) + 14, 17, 8, stroke=0, fill=1)
+    c.setFont(F_BOLD, 8.2)
     c.setFillColor(C_WHITE)
-    c.drawString(x + 23, y + h - 22.5, badge)
+    c.drawString(x + 18, y + h - 20.5, badge)
 
-    c.setFont(F_BOLD, 12.5)
+    c.setFont(F_BOLD, 11.4)
     c.setFillColor(C_WHITE)
-    c.drawString(x + 14, y + h - 50, label)
+    c.drawString(x + 11, y + h - 46, label)
 
-    c.setFont(F_REG, 9.2)
+    c.setFont(F_REG, 8.4)
     c.setFillColor(HexColor("#93c5fd"))
-    disp = url if len(url) <= 46 else url[:43] + "..."
-    c.drawString(x + 14, y + 16, disp)
+    disp = url if len(url) <= 34 else url[:31] + "..."
+    c.drawString(x + 11, y + 14, disp)
 
     if url.startswith("http://") or url.startswith("https://"):
         c.linkURL(url, (x, y, x + w, y + h), relative=0)
@@ -245,11 +245,11 @@ def draw_image_fit(c: canvas.Canvas, img_path: Path, x: float, y: float, w: floa
     c.drawImage(str(img_path), dx, dy, width=dw, height=dh, preserveAspectRatio=True, mask="auto")
 
 
-def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path = OUT_PDF) -> None:
+def build_pdf(youtube_url: str, github_url: str, colab_url: str, live_url: str, out_pdf: Path = OUT_PDF) -> None:
     register_fonts()
     c = canvas.Canvas(str(out_pdf), pagesize=(PAGE_W, PAGE_H))
     c.setTitle("R302 多 AI 協作自治治理與雲端省費框架 — 專案簡報")
-    total = 12
+    total = 13
 
     # ================= SLIDE 1: COVER =================
     c.setFillColor(C_NAVY)
@@ -289,14 +289,15 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.setFillColor(HexColor("#a7f3d0"))
     c.drawString(62, PAGE_H - 282, "純基礎設施框架開源版 · 模組化 Trait 解耦 · 零金鑰可重現驗證")
 
-    # 3 Mandatory Resource Link Cards on Cover Page
-    card_w = 278
-    card_h = 104
-    gap = 18
-    y_links = 102
+    # 4 Resource Link Cards on Cover Page (YouTube + Live Demo + GitHub + Colab)
+    card_w = 207
+    card_h = 98
+    gap = 12
+    y_links = 104
     draw_link_card(c, 48, y_links, card_w, card_h, "必附 Demo 影片（3 分鐘內）", "YouTube 專案介紹影片", youtube_url, C_RED)
-    draw_link_card(c, 48 + card_w + gap, y_links, card_w, card_h, "開源純框架倉庫", "GitHub Repository", github_url, C_BLUE)
-    draw_link_card(c, 48 + (card_w + gap) * 2, y_links, card_w, card_h, "一鍵免金鑰互動實作", "Google Colab Notebook", colab_url, C_EMERALD)
+    draw_link_card(c, 48 + (card_w + gap), y_links, card_w, card_h, "免登入即時證明＆小遊戲", "線上實作展示網站", live_url, C_AMBER)
+    draw_link_card(c, 48 + (card_w + gap) * 2, y_links, card_w, card_h, "開源純框架倉庫", "GitHub Repository", github_url, C_BLUE)
+    draw_link_card(c, 48 + (card_w + gap) * 3, y_links, card_w, card_h, "一鍵免金鑰互動實作", "Google Colab Notebook", colab_url, C_EMERALD)
 
     # Bottom KPI Strip
     kpis = [
@@ -533,28 +534,28 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 9: FINAL OUTCOMES (GITHUB + COLAB) =================
-    draw_slide_chrome(c, 9, total, "內容四 · 最終成果", "專案最終成果：GitHub 開源框架 × Google Colab 一鍵驗證", "可重現 · 免金鑰 · 多情境實測")
+    draw_slide_chrome(c, 9, total, "內容四 · 最終成果", "專案最終成果：線上即時證明 × GitHub × Google Colab", "live.101054.win · 可重現 · 免金鑰")
 
     # Left: Colab Demo Screenshot
     draw_image_fit(c, ASSETS / "fig_colab_demo.png", 36, 114, 540, 330, border=C_BLUE)
     draw_card(c, 36, 52, 540, 52, bg=C_BLUE_BG, border=C_BLUE)
     draw_wrapped(
         c, 48, 86,
-        "Google Colab 互動驗證成果：評審無須申請任何 API 金鑰，開啟 Notebook 點擊『全部執行』即可現場重現 4 大核心實驗、圖表與防竄改雜湊鏈檢驗。",
-        F_REG, 9.2, 516, C_NAVY, leading=13.5,
+        "多重實作展現：(1) live.101054.win 免登入即可檢視即時三節點健康心跳與遊玩《R302 雲端守門員》小遊戲；(2) Google Colab 免金鑰一鍵重現 4 大核心驗證實驗。",
+        F_REG, 9.0, 516, C_NAVY, leading=13.2,
     )
 
     # Right: Deliverable Checklist & Real Fleet Metrics
     draw_card(c, 592, 232, 332, 212, bg=C_WHITE, border=C_BORDER, accent_color=C_BLUE)
     c.setFont(F_BOLD, 12.8)
     c.setFillColor(C_NAVY)
-    c.drawString(608, 418, "GitHub 開源倉庫交付內容")
+    c.drawString(608, 418, "完整公開實作與展示入口")
     draw_bullet_list(c, 608, 392, [
-        ("brain/ 多 AI 治理大腦", "6 個 Python 模組＋3 份去敏排程／切換腳本"),
+        ("live.101054.win 線上證明＋小遊戲", "免登入即時心跳（/api/public-proof）＋HTML5 互動小遊戲"),
+        ("brain/ 多 AI 治理大腦", "6 個 Python 模組＋3 份去敏排程／熱切換腳本"),
         ("rust-skeleton/ 純執行骨架", "3 個可編譯 Crate＋5 項確定性安全單元測試"),
         ("notebooks/ Colab 展示", "4 大免金鑰互動實驗＋自動繪製驗證圖表"),
-        ("docs/ 完整文件與腳本", "架構說明、VPS 省費攻略、3 分鐘影片講稿"),
-    ], 300, title_size=10.0, body_size=8.8, gap=6, dot_color=C_BLUE)
+    ], 300, title_size=9.8, body_size=8.6, gap=6, dot_color=C_BLUE)
 
     draw_card(c, 592, 52, 332, 166, bg=C_NAVY, border=C_EMERALD)
     c.setFont(F_BOLD, 12.2)
@@ -579,8 +580,44 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     c.showPage()
 
-    # ================= SLIDE 10: PROBLEMS ENCOUNTERED & SOLUTIONS =================
-    draw_slide_chrome(c, 10, total, "反思說明 · 問題與解法", "開發過程遇到的 4 大真實問題與具體解決方案", "評分重點：專案反思說明 (30%)")
+    # ================= SLIDE 10: NOTE 2 — AI ASSISTANCE DISCLOSURE & HUMAN UNDERSTANDING =================
+    draw_slide_chrome(c, 10, total, "註二 · AI 協作聲明", "生成式 AI 協助說明、Prompt／生成截圖與個人理解闡述", "透明揭露 · 理解內化 · 非直接抄襲")
+
+    # Left Card: Disclosure + My Own Understanding
+    draw_card(c, 36, 54, 412, 390, bg=C_WHITE, border=C_PURPLE, accent_color=C_PURPLE)
+    c.setFont(F_BOLD, 13.0)
+    c.setFillColor(C_PURPLE)
+    c.drawString(52, 418, "一、請生成式 AI 協助的部分（透明揭露）")
+    y_cur = draw_wrapped(
+        c, 52, 396,
+        "本專案在開發過程中透過 Gemini（Antigravity CLI）與 Claude / Codex 協助：(1) Python 雙供應商切換與配額狀態機骨架、(2) Rust 安全 Trait 與單元測試樣板、(3) 雲端資源瓶頸計量與自動化清理腳本、(4) live.101054.win 免登入公開證明 API 與 Canvas 小遊戲前端。",
+        F_REG, 9.1, 380, C_SLATE, leading=13.5,
+    )
+
+    c.setStrokeColor(HexColor("#e2e8f0"))
+    c.line(52, y_cur - 2, 432, y_cur - 2)
+    c.setFont(F_BOLD, 13.0)
+    c.setFillColor(C_NAVY)
+    c.drawString(52, y_cur - 22, "二、我理解後的設計邏輯與人工把關修正")
+    draw_bullet_list(c, 52, y_cur - 46, [
+        ("理解「原子寫檔 + flock」為何必要", "POSIX os.replace 屬檔案系統原子指標替換，可防止多守護行程同時寫 JSON 產生半截損毀；這比引入重型資料庫更契合輕量 VPS。"),
+        ("親手劃定安全紅線與驗證邊界", "因為理解 LLM 有確認偏誤，我主動規定 Tier-1 與硬上限一律人類拍板，並要求 /api/public-proof 僅走白名單、/api/status 維持 401，且所有前端程式必須完全符合嚴格 CSP（零 inline script）。"),
+        ("人工修正 AI 預設假設", "AI 初版曾估算雲端月費與加入過多策略敘述，我親自核對真實 AWS Cost Explorer 帳單修正為 $3.00→$0.27/天（省 91%），並逐檔審計確保公開倉庫零敏感邏輯。"),
+    ], 380, title_size=9.9, body_size=8.8, gap=8, dot_color=C_PURPLE)
+
+    # Right: Prompt + AI Generation Result Screenshot + Key Takeaway
+    draw_image_fit(c, ASSETS / "fig_ai_prompt_result.png", 462, 114, 462, 330, border=C_SLATE)
+    draw_card(c, 462, 54, 462, 50, bg=C_PURPLE_BG, border=C_PURPLE)
+    draw_wrapped(
+        c, 474, 86,
+        "截圖說明：完整呈現實際下達給 AI 的結構化 Prompt 與對應生成的模組及測試結果；所有 AI 產出皆經我實際閱讀理解、跑通測試並依安全規格修改後才上線。",
+        F_REG, 9.0, 438, C_NAVY, leading=13.5,
+    )
+
+    c.showPage()
+
+    # ================= SLIDE 11: PROBLEMS ENCOUNTERED & SOLUTIONS =================
+    draw_slide_chrome(c, 11, total, "反思說明 · 問題與解法", "開發過程遇到的 4 大真實問題與具體解決方案", "評分重點：專案反思說明 (30%)")
 
     probs = [
         (
@@ -623,8 +660,8 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     c.showPage()
 
-    # ================= SLIDE 11: TRADE-OFFS, LIMITATIONS & FUTURE =================
-    draw_slide_chrome(c, 11, total, "反思說明 · 取捨與展望", "設計取捨、目前限制與未來改進方向", "評分重點：批判性思考與架構演進")
+    # ================= SLIDE 12: TRADE-OFFS, LIMITATIONS & FUTURE =================
+    draw_slide_chrome(c, 12, total, "反思說明 · 取捨與展望", "設計取捨、目前限制與未來改進方向", "評分重點：批判性思考與架構演進")
 
     # 3 Vertical Columns
     cols_data = [
@@ -671,8 +708,8 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
 
     c.showPage()
 
-    # ================= SLIDE 12: SUMMARY & RUBRIC CHECKLIST =================
-    draw_slide_chrome(c, 12, total, "總結與資源", "總結：以多 AI 治理與 FinOps 打造安全且省錢的自動化骨架", "Thank You · Q&A")
+    # ================= SLIDE 13: SUMMARY & RUBRIC CHECKLIST =================
+    draw_slide_chrome(c, 13, total, "總結與資源", "總結：以多 AI 治理與 FinOps 打造安全且省錢的自動化骨架", "Thank You · Q&A")
 
     # Summary Highlight Box
     draw_card(c, 36, 336, 888, 104, bg=C_NAVY, border=C_BLUE)
@@ -691,9 +728,9 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.setFillColor(C_NAVY)
     c.drawString(54, 294, "作業繳交項目與評分標準完整對應")
     checks = [
-        ("專案完整度 (35%)", "GitHub 純框架＋Python/Rust 雙測試 100% PASS＋Colab 4 實驗免金鑰完整重現。"),
-        ("創意與實用性 (35%)", "雙 AI 交叉審查防誤判＋跨供應商無縫切換＋AI 驅動三節點 FinOps 日費從 $3.00 降至 $0.27（省 91%）。"),
-        ("反思說明含 Demo (30%)", "完整剖析 4 大實戰難題、設計取捨、目前限制與未來藍圖，並附 3 分鐘內 YouTube 實機 Demo。"),
+        ("專案完整度 (35%)", "live.101054.win 線上證明＋GitHub 純框架＋Python/Rust 100% PASS＋Colab 4 實驗重現。"),
+        ("創意與實用性 (35%)", "雙 AI 交叉審查＋跨供應商無縫切換＋AI 驅動 FinOps 日費 $3.00→$0.27（省 91%）＋互動小遊戲。"),
+        ("反思與 AI 揭露 (30%)", "含註二 Prompt／生成截圖與理解說明、4 大難題取捨，並附 3 分鐘內 YouTube 實機 Demo。"),
     ]
     cy = 266
     for ch_t, ch_d in checks:
@@ -702,41 +739,48 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
         c.setFont(F_BOLD, 8.2)
         c.setFillColor(C_WHITE)
         c.drawCentredString(71, cy + 2.5, "OK")
-        c.setFont(F_BOLD, 10.8)
+        c.setFont(F_BOLD, 10.6)
         c.setFillColor(C_EMERALD)
         c.drawString(96, cy, ch_t)
-        c.setFont(F_REG, 10.2)
+        c.setFont(F_REG, 9.8)
         c.setFillColor(C_SLATE)
         c.drawString(245, cy, ch_d)
         cy -= 28
 
-    # Resource Links Repeat
-    card_w = 284
-    draw_link_card(c, 36, 52, card_w, 104, "3 分鐘介紹影片", "YouTube Demo 連結", youtube_url, C_RED)
-    draw_link_card(c, 36 + card_w + 18, 52, card_w, 104, "純框架原始碼", "GitHub Repository", github_url, C_BLUE)
-    draw_link_card(c, 36 + (card_w + 18) * 2, 52, card_w, 104, "免金鑰互動體驗", "Google Colab Notebook", colab_url, C_EMERALD)
+    # 4 Resource Links Repeat
+    card_w = 213
+    gap = 12
+    draw_link_card(c, 36, 52, card_w, 102, "3 分鐘介紹影片", "YouTube Demo 連結", youtube_url, C_RED)
+    draw_link_card(c, 36 + (card_w + gap), 52, card_w, 102, "免登入證明＆小遊戲", "線上實作展示網站", live_url, C_AMBER)
+    draw_link_card(c, 36 + (card_w + gap) * 2, 52, card_w, 102, "純框架原始碼", "GitHub Repository", github_url, C_BLUE)
+    draw_link_card(c, 36 + (card_w + gap) * 3, 52, card_w, 102, "免金鑰互動體驗", "Google Colab Notebook", colab_url, C_EMERALD)
 
     c.showPage()
     c.save()
-    print(f"Successfully generated 12-slide PDF: {out_pdf} ({out_pdf.stat().st_size // 1024} KB)")
+    print(f"Successfully generated {total}-slide PDF: {out_pdf} ({out_pdf.stat().st_size // 1024} KB)")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build R302 Multi-AI Framework Presentation PDF")
     parser.add_argument(
         "--youtube",
-        default="https://youtu.be/<請填入您的3分鐘YouTube影片ID>",
-        help="YouTube 3-minute demo video URL placed on slide 1 & slide 12",
+        default="https://youtu.be/z2pR6XYlD98",
+        help="YouTube 3-minute demo video URL placed on slide 1 & last slide",
     )
     parser.add_argument(
         "--github",
-        default="https://github.com/<您的GitHub帳號>/r302-multi-ai-framework",
+        default="https://github.com/101054qq/r302-multi-ai-framework",
         help="GitHub repository URL",
     )
     parser.add_argument(
         "--colab",
         default="",
         help="Google Colab URL (auto-derived from --github if omitted)",
+    )
+    parser.add_argument(
+        "--live",
+        default="https://live.101054.win/",
+        help="Live public proof & mini-game URL",
     )
     parser.add_argument("--out", default=str(OUT_PDF), help="Output PDF path")
     args = parser.parse_args()
@@ -746,7 +790,7 @@ def main() -> None:
         gh_clean = args.github.rstrip("/").replace("https://github.com/", "")
         colab_url = f"https://colab.research.google.com/github/{gh_clean}/blob/main/notebooks/R302_Multi_AI_Framework_Demo.ipynb"
 
-    build_pdf(args.youtube, args.github, colab_url, Path(args.out))
+    build_pdf(args.youtube, args.github, colab_url, args.live, Path(args.out))
 
 
 if __name__ == "__main__":
