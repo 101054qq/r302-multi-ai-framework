@@ -1,0 +1,6 @@
+[package]
+name = "framework-traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure plugin boundary traits (zero strategy, coin-selection, or order-execution implementations)."

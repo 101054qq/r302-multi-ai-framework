@@ -1,0 +1,6 @@
+[package]
+name = "framework-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Strategy-agnostic core primitives: ClockGuard, HardRiskCeiling KillSwitch, and tamper-evident AuditLedger."

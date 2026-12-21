@@ -1,0 +1,29 @@
+{
+  "mode": "ADAPTIVE_AUTO",
+  "partner_provider": "claude",
+  "partner_provider_supported": [
+    "claude",
+    "codex"
+  ],
+  "budget_state": "AMPLE",
+  "gemini_budget_state": "AMPLE",
+  "allow_proactive_work": true,
+  "auto_adjust_enabled": true,
+  "cadence_ladder_hours": [2, 4, 6, 8, 12],
+  "min_ample_interval_hours": 2,
+  "baseline_interval_hours": 4,
+  "current_interval_hours": 2,
+  "consecutive_clean_ticks": 0,
+  "recover_after_clean_ticks": 3,
+  "gemini_safety_reserve_pct": 25,
+  "self_regulation_rules": [
+    "Step interval up along [2, 4, 6, 8, 12] hours immediately on any rate/quota limit and enter CONSERVE mode.",
+    "In CONSERVE mode, execute lean read-only integrity audits only; disable proactive R&D generation.",
+    "Auto-recover cadence downward after 3 consecutive clean ticks without rate-limit pressure."
+  ],
+  "finops_multi_vps_policy": {
+    "node_a_rd_brain": "Budget High-RAM VPS (6 vCPU / 12 GiB RAM): heavy builds, offline backtests, 24/7 Multi-AI daemons.",
+    "node_b_prod_isolated": "Low-Cost ARM64 Production Node (2 vCPU / 3.8 GiB RAM): strictly isolated Rust binary, ZERO offline workloads.",
+    "node_c_edge_radar": "Low-Cost Edge Node (2 vCPU / 909 MiB RAM, 0 Swap, 1.5 TB transfer): telemetry radar + VPN + automated quota guard + janitor."
+  }
+}

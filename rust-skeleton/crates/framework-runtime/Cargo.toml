@@ -1,0 +1,10 @@
+[package]
+name = "framework-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Read-only integrity auditor and deterministic dry-run runtime harness."
+
+[dependencies]
+framework-core = { path = "../framework-core" }
+framework-traits = { path = "../framework-traits" }

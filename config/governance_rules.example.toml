@@ -1,0 +1,28 @@
+# Two-Tier Multi-AI Governance Policy Template
+# Strategy-agnostic: governs deployment authority & verification gates only.
+
+[governance]
+primary_reviewer = "gemini_antigravity"
+partner_reviewer = "claude_or_codex"
+morning_decision_time_local = "08:00"
+
+[tier1_core_production]
+autonomous_deploy_allowed = false
+require_human_approval = true
+require_read_only_audit_pass = true
+require_zero_linter_warnings = true
+
+[tier2_bounded_auxiliary]
+autonomous_deploy_allowed = true
+require_dual_ai_joint_agree = true
+require_unit_tests_100pct = true
+require_zero_linter_warnings = true
+require_oos_ci_lower_positive = true
+min_leave_one_out_pass_ratio = 0.85
+require_atomic_backup_and_rollback = true
+
+[hard_risk_ceilings]
+# Any change to hard ceilings automatically escalates to Human-in-the-Loop
+allow_ai_to_raise_ceilings = false
+max_clock_offset_ms = 50
+max_consecutive_faults = 3

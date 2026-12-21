@@ -1,0 +1,28 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets, credentials & local machine state (NEVER commit!)
+.env
+*.env
+*.pem
+*.key
+*credentials*
+*secret*
+*token*
+*.bak*
+*.log
+*.jsonl
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
