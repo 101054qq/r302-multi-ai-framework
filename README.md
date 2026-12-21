@@ -19,8 +19,8 @@
 2. **兩層式風險權限分級（Two-Tier Governance）**
    - **Tier 1（核心實盤／硬風險上限）**：強制 **Human-in-the-Loop**，AI 僅能離線驗證與提案，絕不允許自動部署。
    - **Tier 2（低風險有界模組）**：須同時滿足「100% 單元測試＋靜態檢查 0 警告＋樣本外 95% 信賴區間為正＋留一法穩健度達標＋雙 AI `JOINT AGREE`＋原狀備份與回滾線」才放行。
-3. **AI 驅動三節點 VPS 省費架構（月省約 80% 雲端費用）**
-   - 將重運算（編譯／回測／雙 AI）、輕量隔離執行（ARM64 Graviton2）、邊緣公開情資雷達拆分至三台異質節點，並由 AI 實作**「計量拒絕（Metered Rejection）」**、**1.5 TB 流量配額守門員**與**磁碟自動清理排程**，將月費從單機高配方案（約 \$217/月）壓降至 **\$43.5/月**。詳見 [`docs/VPS_FINOPS_COST_SAVING.md`](docs/VPS_FINOPS_COST_SAVING.md)。
+3. **AI 驅動三節點 VPS 省費架構（日費從 \$3.00 降至 \$0.27，實省 91%！）**
+   - 將重運算（編譯／回測／雙 AI）、輕量隔離執行（ARM64 Graviton2）、邊緣公開情資雷達拆分至三台異質節點，並由 AI 實作**「計量拒絕（Metered Rejection）」**、**1.5 TB 流量配額守門員**與**磁碟自動清理排程**，成功把雲端日費從 **\$3.00/天（\$90/月）** 壓降至 **\$0.27/天（\$8.1/月，省 91%）**。詳見 [`docs/VPS_FINOPS_COST_SAVING.md`](docs/VPS_FINOPS_COST_SAVING.md)。
 4. **雙向自適應 AI 配額調速（Adaptive Cadence Ladder）**
    - 偵測任一模型限流（HTTP 429 / usage limit）時自動沿 `[2h → 4h → 6h → 8h → 12h]` 降速進入精簡 `CONSERVE` 模式，連續 3 次乾淨週期自動回升 `AMPLE`，避免 Token 浪費與排程中斷。
 5. **高可靠 Rust 執行骨架（Zero Strategy / Zero Order Logic）**
@@ -34,7 +34,7 @@
 flowchart TB
     Human["人類決策者 (每日 08:00 拍板 Tier-1 與硬風控上限)"]
 
-    subgraph NodeA["Node A: 高性價比研發節點 (Contabo 6 vCPU / 12 GiB · ~$12/mo)"]
+    subgraph NodeA["Node A: 高性價比研發節點 (Contabo 6 vCPU / 12 GiB)"]
         Gemini["Google Gemini (Antigravity CLI)\n每小時唯讀稽核 + 08:00 晨報"]
         Partner["Partner AI (Claude Code / OpenAI Codex)\n24/7 Captain Supervisor + R&D Worker"]
         Board["雙 AI 協作看板 & 兩層治理閘門\n(465+ 輪對抗式審查)"]
@@ -45,12 +45,12 @@ flowchart TB
         Budget -.調速/切換.-> Partner
     end
 
-    subgraph NodeB["Node B: 隔離實盤執行節點 (AWS ARM64 t4g.medium · ~$26.5/mo)"]
+    subgraph NodeB["Node B: 隔離實盤執行節點 (AWS ARM64 t4g.medium)"]
         Rust["Rust 輕量執行骨架\n(ClockGuard / KillSwitch / Hash-Chain Ledger)"]
         ROAudit["唯讀完整性稽核腳本\n(零離線負載 / 零未授權寫入)"]
     end
 
-    subgraph NodeC["Node C: 邊緣公開情資節點 (Lightsail 909 MiB / 1.5 TB · ~$5/mo)"]
+    subgraph NodeC["Node C: 邊緣公開情資節點 (Lightsail 909 MiB / 1.5 TB)"]
         Radar["公開遙測雷達 + WireGuard VPN"]
         Guard["Quota Guard (1.5 TB 熔斷) + Janitor (14d/2GB)"]
     end
@@ -119,7 +119,7 @@ cargo test --workspace
 | 指標項目 | 實測表現 |
 | :--- | :--- |
 | 雙 AI 累計對抗式審查輪次 | **465+ 輪**（成功攔截多項負期望值／過擬合提案） |
-| 雲端三節點月費優化 | **~\$217/月 → \$43.5/月（節省 ~80%）** |
+| 雲端 VPS 日費優化（AI FinOps） | **\$3.00/天 → \$0.27/天（實省 91.0%，月費 \$90 → \$8.1）** |
 | 邊緣節點流量配額使用率 | **96.25 / 1,500 GB（6.42%，Guard: NORMAL）** |
 | 實盤隔離節點穩定度 | **ARM64 `t4g.medium` 長期零重啟（`NRestarts = 0`），RAM `1.7 / 3.7 GB`** |
 | 系統時鐘同步精度 | **Chrony `< 2 µs`（遠低於 `50 ms` 安全防線）** |

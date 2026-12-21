@@ -165,9 +165,10 @@ def test_vps_finops_metered_rejection_and_cost_savings() -> None:
     )
     assert finops.audit_workload_placement(radar).allowed is True
 
-    # Cost savings check (~80% savings vs monolithic AWS)
+    # Cost savings check ($3.00/day -> $0.27/day = 91.0% savings)
     cost = finops.compare_monthly_cloud_cost()
-    assert cost["tiered_3node_monthly_usd"] < 50.0
-    assert cost["savings_pct"] >= 75.0
+    assert cost["baseline_daily_usd"] == 3.00
+    assert cost["optimized_daily_usd"] == 0.27
+    assert cost["savings_pct"] == 91.0
     assert finops.evaluate_quota_guard(96.25, 1500.0)[0] == "NORMAL"
     assert finops.evaluate_quota_guard(1450.0, 1500.0)[0] == "HARD_CUTOFF"

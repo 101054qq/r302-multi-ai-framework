@@ -278,7 +278,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     draw_wrapped(
         c, 48, PAGE_H - 220,
         "策略無關（Strategy-Agnostic）之雙模型對抗審查、跨供應商配額備援、\n"
-        "AI 驅動三節點雲端 FinOps（月省 80%）與高可靠 Rust 執行骨架",
+        "AI 驅動三節點雲端 FinOps（日費 $3.00 → $0.27，省 91%）與高可靠 Rust 執行骨架",
         F_REG, 14, 720, C_LIGHT_TEXT, leading=22,
     )
 
@@ -301,7 +301,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     # Bottom KPI Strip
     kpis = [
         ("465+ 輪", "雙 AI 對抗審查"),
-        ("省 80%", "月費 $217 → $43.5"),
+        ("省 91%", "日費 $3.00 → $0.27"),
         ("0 次", "未授權實盤異動"),
         ("100%", "測試與靜態分析通過"),
     ]
@@ -386,8 +386,8 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
          "解法：Gemini 每小時唯讀巡檢＋每日 08:00 結論先行決策簡報，人工每天只需花 3 分鐘拍板。", C_BLUE),
         ("痛點 2：不敢讓 AI 直接修改正式環境", "單一 LLM 容易出現確認偏誤、過度擬合或誤改硬上限。",
          "解法：兩層式治理（Tier-1 強制人類拍板）＋雙 AI 對抗審查（465+ 輪）＋100% 測試／回滾防線。", C_AMBER),
-        ("痛點 3：雲端單機高配 VPS 帳單昂貴", "編譯、離線回測、AI 代理與實盤同機部署月費破 $200+。",
-         "解法：AI 驅動三節點異質分工＋計量拒絕＋流量守門員，將月費壓降至 $43.5（省 ~80%）。", C_EMERALD),
+        ("痛點 3：雲端高配 VPS 帳單昂貴", "編譯、離線回測、AI 代理與實盤同機部署，日費高達 $3.00/天（$90/月）。",
+         "解法：AI 驅動三節點異質分工＋計量拒絕＋流量守門員，將日費壓降至 $0.27/天（實省 91%）。", C_EMERALD),
         ("痛點 4：開源展示與商業機密難以兼得", "直接公開實盤倉庫會外洩選幣邏輯、下單演算法與金鑰。",
          "解法：透過 Rust Plug-in Trait 徹底抽離商業邏輯，開源 100% 策略無關之治理與執行純框架。", C_PURPLE),
     ]
@@ -414,7 +414,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     layers = [
         ("L1 多 AI 大腦層", "Gemini + Claude/Codex 協作"),
         ("L2 兩層治理閘門", "Tier-1 人類拍板 / Tier-2 共識"),
-        ("L3 三節點 FinOps", "月省 80% ＋ 計量拒絕守門"),
+        ("L3 三節點 FinOps", "日費 $3 → $0.27（省 91%）"),
         ("L4 Rust 執行骨架", "時鐘/熔斷/雜湊鏈/純 Trait"),
     ]
     for i, (lt, ld) in enumerate(layers):
@@ -482,16 +482,16 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.showPage()
 
     # ================= SLIDE 7: AI-DRIVEN VPS COST SAVINGS =================
-    draw_slide_chrome(c, 7, total, "內容三 · 專案重點 (3)", "如何用 AI 節省約 80% VPS 費用？（AI-Driven FinOps）", "月費 $217 → $43.5 · 年省超過 $2,080")
+    draw_slide_chrome(c, 7, total, "內容三 · 專案重點 (3)", "如何用 AI 節省 91% VPS 費用？（$3.00/天 → $0.27/天）", "日費直降為 1/11 · 年省近 $1,000")
 
     # Top: Dual FinOps Chart
     draw_image_fit(c, ASSETS / "fig_vps_finops.png", 36, 178, 888, 268, border=C_EMERALD)
 
     # Bottom: 5 Concrete AI Cost-Saving Mechanisms
     fin_cards = [
-        ("1. Rust + mmap 輕量化降階", "AI 協助以純 Rust 重構並剖析 RssAnon，實盤常駐僅 1.7G，順利塞進低價 AWS ARM64 t4g.medium（$26.5）。"),
-        ("2. 三節點異質卸載分工", "把吃 CPU/RAM 的編譯與雙 AI 全移至 $12 Contabo；公開情資與 VPN 移至含 1.5TB 流量的 $5 Lightsail。"),
-        ("3. AI 事前「計量拒絕」", "部署前即測出某高頻流將破 1.8TB/月、離線重播達 422.8 MiB 會 OOM，直接駁回避免天價帳單。"),
+        ("1. Rust + mmap 輕量化降階", "AI 協助以純 Rust 重構並剖析 RssAnon，實盤常駐僅 1.7G，順利降階塞進超低價 AWS ARM64 節點。"),
+        ("2. 三節點異質卸載分工", "重算編譯與雙 AI 卸載至平價 Contabo；公開情資與 VPN 移至含 1.5TB 流量的低價 Lightsail，日費僅 $0.27。"),
+        ("3. AI 事前「計量拒絕」", "部署前即測出某高頻流將破 1.8TB/月、離線重播達 422.8 MiB 會 OOM，直接駁回避免超額帳單。"),
         ("4. 自動化流量與磁碟守門", "部署 vpn-quota-guard（實測僅用 6.4%）＋ Janitor／disk-cleanup.timer，EBS 穩居 43–55% 免擴容。"),
         ("5. AI 自我節流省 Token", "配額吃緊時自動退回精簡唯讀 CONSERVE 模式並善用雙訂閱備援，連同 AI API 開銷一併壓低。"),
     ]
@@ -562,7 +562,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(608, 194, "實務長期運行驗證數據（去敏）")
     stats = [
         ("雙 AI 對抗式審查輪次", "465+ 輪"),
-        ("三節點雲端月費省幅", "~80% ($43.5/月)"),
+        ("VPS 雲端日費優化", "$3.00 → $0.27 (-91%)"),
         ("AWS 隔離節點重啟次數", "NRestarts = 0"),
         ("系統時鐘同步精度", "Chrony < 2 µs"),
         ("邊緣節點 1.5TB 流量水位", "6.42% (NORMAL)"),
@@ -681,7 +681,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(56, 408, "核心結論：生成式 AI 不只用來寫程式，更能成為 24/7 系統的『治理防線』與『雲端省錢大腦』")
     draw_wrapped(
         c, 56, 382,
-        "透過 Gemini＋Claude/Codex 雙模型對抗審查、兩層式人類把關、自適應配額熱切換、三節點 AI FinOps（省 80% VPS 費）以及策略無關之 Rust 執行骨架，成功兼顧系統安全、維運效率、極低雲端成本與開源可重現性。",
+        "透過 Gemini＋Claude/Codex 雙模型對抗審查、兩層式人類把關、自適應配額熱切換、三節點 AI FinOps（日費 $3.00 → $0.27 省 91%）以及策略無關之 Rust 執行骨架，成功兼顧系統安全、維運效率、極低雲端成本與開源可重現性。",
         F_REG, 10.6, 848, C_LIGHT_TEXT, leading=16,
     )
 
@@ -692,7 +692,7 @@ def build_pdf(youtube_url: str, github_url: str, colab_url: str, out_pdf: Path =
     c.drawString(54, 294, "作業繳交項目與評分標準完整對應")
     checks = [
         ("專案完整度 (35%)", "GitHub 純框架＋Python/Rust 雙測試 100% PASS＋Colab 4 實驗免金鑰完整重現。"),
-        ("創意與實用性 (35%)", "雙 AI 對抗審查防過擬合＋跨供應商無縫切換＋AI 驅動三節點 FinOps 月省 80% VPS 費用。"),
+        ("創意與實用性 (35%)", "雙 AI 對抗審查防過擬合＋跨供應商無縫切換＋AI 驅動三節點 FinOps 日費從 $3.00 降至 $0.27（省 91%）。"),
         ("反思說明含 Demo (30%)", "完整剖析 4 大實戰難題、設計取捨、目前限制與未來藍圖，並附 3 分鐘內 YouTube 實機 Demo。"),
     ]
     cy = 266

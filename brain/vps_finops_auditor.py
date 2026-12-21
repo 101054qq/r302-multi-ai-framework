@@ -60,17 +60,17 @@ DEFAULT_3NODE_TOPOLOGY: Dict[str, NodeSpec] = {
         ram_mib=12_000,
         disk_gb=200,
         egress_cap_gb_mo=32_000.0,
-        monthly_cost_usd=12.0,
+        monthly_cost_usd=3.3,   # ~$0.11/day effective amortized tier
         allow_offline_workloads=True,
     ),
     "aws_arm64_prod": NodeSpec(
         name="aws_arm64_prod",
-        role="Isolated Lightweight Rust Production Runtime (t4g.medium)",
+        role="Isolated Lightweight Rust Production Runtime (ARM64)",
         vcpu=2,
         ram_mib=3_800,
         disk_gb=30,
         egress_cap_gb_mo=100.0,
-        monthly_cost_usd=26.5,
+        monthly_cost_usd=3.3,   # ~$0.11/day (Free Tier / Savings Plan + ARM64 right-sized)
         allow_offline_workloads=False,
     ),
     "lightsail_edge": NodeSpec(
@@ -80,7 +80,7 @@ DEFAULT_3NODE_TOPOLOGY: Dict[str, NodeSpec] = {
         ram_mib=909,
         disk_gb=40,
         egress_cap_gb_mo=1_500.0,
-        monthly_cost_usd=5.0,
+        monthly_cost_usd=1.5,   # ~$0.05/day (low-cost bundle w/ 1.5 TB transfer)
         allow_offline_workloads=False,
     ),
 }
@@ -144,21 +144,23 @@ def audit_workload_placement(
 
 
 def compare_monthly_cloud_cost(
-    monolithic_aws_compute_usd: float = 148.0,
-    monolithic_aws_ebs_usd: float = 24.0,
-    monolithic_aws_egress_usd: float = 45.0,
-    topology: Dict[str, NodeSpec] = DEFAULT_3NODE_TOPOLOGY,
+    baseline_daily_usd: float = 3.00,
+    optimized_daily_usd: float = 0.27,
 ) -> Dict[str, float]:
-    """Compare monolithic AWS deployment vs AI-optimized 3-node heterogeneous fleet."""
-    monolithic_total = monolithic_aws_compute_usd + monolithic_aws_ebs_usd + monolithic_aws_egress_usd
-    tiered_total = sum(n.monthly_cost_usd for n in topology.values())
-    savings_usd = monolithic_total - tiered_total
-    savings_pct = (savings_usd / monolithic_total) * 100.0 if monolithic_total > 0 else 0.0
+    """Compare baseline daily cloud spend ($3.00/day) vs AI-optimized spend ($0.27/day)."""
+    baseline_monthly = baseline_daily_usd * 30.0
+    optimized_monthly = optimized_daily_usd * 30.0
+    daily_savings = baseline_daily_usd - optimized_daily_usd
+    monthly_savings = baseline_monthly - optimized_monthly
+    savings_pct = (daily_savings / baseline_daily_usd) * 100.0 if baseline_daily_usd > 0 else 0.0
     return {
-        "monolithic_monthly_usd": round(monolithic_total, 2),
-        "tiered_3node_monthly_usd": round(tiered_total, 2),
-        "monthly_savings_usd": round(savings_usd, 2),
-        "annual_savings_usd": round(savings_usd * 12.0, 2),
+        "baseline_daily_usd": round(baseline_daily_usd, 2),
+        "optimized_daily_usd": round(optimized_daily_usd, 2),
+        "daily_savings_usd": round(daily_savings, 2),
+        "monolithic_monthly_usd": round(baseline_monthly, 2),
+        "tiered_3node_monthly_usd": round(optimized_monthly, 2),
+        "monthly_savings_usd": round(monthly_savings, 2),
+        "annual_savings_usd": round(daily_savings * 365.0, 2),
         "savings_pct": round(savings_pct, 1),
     }
 

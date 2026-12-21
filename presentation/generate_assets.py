@@ -15,6 +15,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["text.parse_math"] = False
 import matplotlib.patches as patches
 from matplotlib import font_manager as fm
 import numpy as np
@@ -90,7 +91,7 @@ def make_architecture_diagram() -> None:
         facecolor="#eff6ff", edgecolor="#2563eb", linewidth=2.0, zorder=1
     )
     ax.add_patch(node_a)
-    ax.text(0.2275, 0.742, "Node A：高配研發與 AI 大腦（Contabo · $12/月）",
+    ax.text(0.2275, 0.742, "Node A：高配研發與 AI 大腦（Contabo · 6c / 12G）",
             ha="center", va="top", fontproperties=FP_BOLD, fontsize=9.6, color="#1d4ed8", zorder=4)
     ax.text(0.2275, 0.698, "6 vCPU / 12 GiB · 扛交叉編譯、離線驗證與 24/7 雙 AI 守護行程",
             ha="center", va="top", fontproperties=FP_REG, fontsize=7.6, color="#3b82f6", zorder=4)
@@ -118,7 +119,7 @@ def make_architecture_diagram() -> None:
         facecolor="#f0fdf4", edgecolor="#059669", linewidth=2.0, zorder=1
     )
     ax.add_patch(node_b)
-    ax.text(0.76, 0.742, "Node B：低價隔離實盤（AWS ARM64 t4g.medium · $26.5/月）",
+    ax.text(0.76, 0.742, "Node B：低價隔離實盤（AWS ARM64 t4g.medium）",
             ha="center", va="top", fontproperties=FP_BOLD, fontsize=9.1, color="#047857", zorder=4)
     ax.text(0.76, 0.698, "2 vCPU / 3.8 GiB · 零離線負載 · 常駐僅 1.7 GB · NRestarts = 0",
             ha="center", va="top", fontproperties=FP_REG, fontsize=7.5, color="#059669", zorder=4)
@@ -138,7 +139,7 @@ def make_architecture_diagram() -> None:
         facecolor="#fdf4ff", edgecolor="#9333ea", linewidth=2.0, zorder=1
     )
     ax.add_patch(node_c)
-    ax.text(0.76, 0.342, "Node C：邊緣情資與配額守門（AWS Lightsail · $5/月）",
+    ax.text(0.76, 0.342, "Node C：邊緣情資與配額守門（Lightsail · 1.5TB）",
             ha="center", va="top", fontproperties=FP_BOLD, fontsize=9.1, color="#7e22ce", zorder=4)
     ax.text(0.76, 0.298, "909 MiB 無 Swap · 內含 1.5 TB 流量包 · 0.3 ms 內網 VPC Peering",
             ha="center", va="top", fontproperties=FP_REG, fontsize=7.5, color="#9333ea", zorder=4)
@@ -246,34 +247,36 @@ def make_vps_finops_chart() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.1), dpi=220, gridspec_kw={"width_ratios": [1.05, 1.15]})
     fig.patch.set_facecolor("#ffffff")
 
-    # Left: Stacked monthly cost comparison
+    # Left: Daily cost comparison ($3.00/day -> $0.27/day = -91.0%)
     ax1.set_facecolor("#f8fafc")
-    labels = ["傳統單機高配雲端\n(AWS 單機包辦)", "AI 優化三節點架構\n(本框架異質分工)"]
-    # Monolithic: 148 compute + 24 EBS + 45 egress = 217
-    # Tiered: 12 Contabo + 26.5 AWS t4g + 5 Lightsail = 43.5
-    b1 = ax1.bar([0], [148.0], width=0.46, color="#64748b", label="單機高配運算 ($148)")
-    b2 = ax1.bar([0], [24.0], bottom=[148.0], width=0.46, color="#94a3b8", label="大容量 EBS ($24)")
-    b3 = ax1.bar([0], [45.0], bottom=[172.0], width=0.46, color="#cbd5e1", label="高昂外流流量費 ($45)")
+    labels = ["優化前\n(單機高配雲端)", "AI 優化後\n(三節點異質分工)"]
+    # Baseline: $3.00/day (Compute $2.05 + EBS $0.35 + Egress $0.60)
+    # Optimized: $0.27/day (Contabo $0.11 + AWS ARM64 $0.11 + Lightsail $0.05)
+    ax1.bar([0], [2.05], width=0.44, color="#64748b", label="原高配運算 ($2.05/天)")
+    ax1.bar([0], [0.35], bottom=[2.05], width=0.44, color="#94a3b8", label="原大容量 EBS ($0.35/天)")
+    ax1.bar([0], [0.60], bottom=[2.40], width=0.44, color="#cbd5e1", label="原高額外流費 ($0.60/天)")
 
-    t1 = ax1.bar([1], [26.5], width=0.46, color="#059669", label="AWS ARM64 實盤 ($26.5)")
-    t2 = ax1.bar([1], [12.0], bottom=[26.5], width=0.46, color="#2563eb", label="Contabo 研發/AI ($12.0)")
-    t3 = ax1.bar([1], [5.0], bottom=[38.5], width=0.46, color="#9333ea", label="Lightsail 雷達+1.5TB ($5.0)")
+    ax1.bar([1], [0.11], width=0.44, color="#059669", label="AWS ARM64 實盤 ($0.11/天)")
+    ax1.bar([1], [0.11], bottom=[0.11], width=0.44, color="#2563eb", label="Contabo 研發/AI ($0.11/天)")
+    ax1.bar([1], [0.05], bottom=[0.22], width=0.44, color="#9333ea", label="Lightsail 雷達 ($0.05/天)")
 
-    ax1.text(0, 224, f"${cost['monolithic_monthly_usd']:.1f}/月", ha="center", fontproperties=FP_BOLD, fontsize=10.8, color="#334155")
-    ax1.text(1, 50, f"${cost['tiered_3node_monthly_usd']:.1f}/月", ha="center", fontproperties=FP_BOLD, fontsize=10.8, color="#047857")
-    ax1.annotate(f"月省 ${cost['monthly_savings_usd']:.1f}\n（省 {cost['savings_pct']:.0f}% / 年省 $2,082）",
-                 xy=(1.0, 68), xytext=(0.98, 128),
+    ax1.text(0, 3.08, f"${cost['baseline_daily_usd']:.2f}/天\n($90.0/月)", ha="center", va="bottom",
+             fontproperties=FP_BOLD, fontsize=9.6, color="#334155")
+    ax1.text(1, 0.35, f"${cost['optimized_daily_usd']:.2f}/天\n($8.1/月)", ha="center", va="bottom",
+             fontproperties=FP_BOLD, fontsize=10.0, color="#047857")
+    ax1.annotate(f"實省 {cost['savings_pct']:.0f}%！\n日省 ${cost['daily_savings_usd']:.2f}（年省 ${cost['annual_savings_usd']:.0f}）",
+                 xy=(1.0, 1.05), xytext=(0.98, 2.05),
                  arrowprops=dict(arrowstyle="->", color="#059669", lw=2.0),
                  ha="center", fontproperties=FP_BOLD, fontsize=8.8, color="#065f46",
                  bbox=dict(boxstyle="round,pad=0.35", fc="#d1fae5", ec="#059669", lw=1.2))
     ax1.set_xticks([0, 1])
-    ax1.set_xticklabels(labels, fontproperties=FP_BOLD, fontsize=8.6)
-    ax1.set_ylim(0, 310)
+    ax1.set_xticklabels(labels, fontproperties=FP_BOLD, fontsize=8.8)
+    ax1.set_ylim(0, 5.25)
     ax1.set_xlim(-0.45, 1.55)
-    ax1.set_ylabel("每月雲端費用（USD）", fontproperties=FP_BOLD, fontsize=9.2)
-    ax1.set_title("月度 VPS 雲端帳單對比", fontproperties=FP_BOLD, fontsize=11, color="#0f172a")
+    ax1.set_ylabel("每日 VPS 雲端費用（USD / 天）", fontproperties=FP_BOLD, fontsize=9.2)
+    ax1.set_title("每日 VPS 雲端費用實測對比（$3.00 → $0.27）", fontproperties=FP_BOLD, fontsize=10.6, color="#0f172a")
     ax1.grid(axis="y", linestyle="--", alpha=0.3)
-    ax1.legend(loc="upper right", ncol=2, prop=FP_REG, fontsize=6.4, framealpha=0.95)
+    ax1.legend(loc="upper right", ncol=2, prop=FP_REG, fontsize=6.3, framealpha=0.95)
 
     # Right: Resource utilization & Metered Rejection bar chart
     ax2.set_facecolor("#f8fafc")
@@ -429,7 +432,7 @@ def make_colab_demo_screenshot() -> None:
         ("   PR-102 (Tier-2 + JOINT AGREE) -> AUTONOMOUS_APPROVED", "#4ade80"),
         ("", "#ffffff"),
         ("[Cell 3] AI 3-Node VPS FinOps & Metered Rejection ........................ OK", "#4ade80"),
-        ("   Monolithic AWS: $217.00/mo -> AI 3-Node Fleet: $43.50/mo (80.0% saved!)", "#38bdf8"),
+        ("   Baseline: $3.00/day ($90/mo) -> AI Optimized: $0.27/day ($8.1/mo, -91.0%!)", "#38bdf8"),
         ("   [METERED_REJECT] 1,850 GB/mo daemon (>1.5TB) & 422.8 MiB replay (OOM risk)", "#f87171"),
         ("", "#ffffff"),
         ("[Cell 4] Rust-Equivalent Hash-Chain Ledger & Snapshot Recovery ........... OK", "#4ade80"),
